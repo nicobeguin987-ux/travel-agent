@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Agent voyage</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Nunito+Sans:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light;--navy:#12324A;--sand:#FBF3E4;--shell:#F3E3C6;--sea:#0B6F7A;--coral:#F47C5D;--sun:#F7C948;--aqua:#CDE9E6;--line:#DCCBA8;--soft:#4A6172}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--sand);color:var(--navy);font:400 17px/1.5 "Nunito Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:Fredoka,"Nunito Sans",sans-serif;font-weight:600;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,7vw,44px)}h2{font-size:28px}h3{font-size:22px}
+p{margin:0}
+a{color:var(--sea);font-weight:700}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+header{background:var(--sea);color:#fff;padding:28px 0 0}
+header p{margin:6px 0 20px;max-width:52ch}
+nav{display:flex;gap:4px}
+nav button{flex:1;max-width:220px;background:transparent;color:#fff;border:0;border-radius:12px 12px 0 0;padding:12px 6px;font:700 16px "Nunito Sans",system-ui,sans-serif;cursor:pointer}
+nav button[aria-selected=true]{background:var(--sand);color:var(--navy)}
+main.wrap{padding:28px 16px 64px}
+section>h2{margin-bottom:6px}
+.lead{color:var(--soft);margin-bottom:20px;max-width:62ch}
+form{display:grid;gap:18px}
+.grid{display:grid;gap:18px 16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+label.f{display:grid;gap:6px;font-weight:700;align-content:start;min-width:0}
+input,select,textarea{font:400 17px "Nunito Sans",system-ui,sans-serif;color:var(--navy);background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;width:100%;min-width:0;min-height:48px}
+textarea{min-height:110px;resize:vertical}
+fieldset{border:0;padding:0;margin:0;min-width:0}legend{font-weight:700;padding:0;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative;cursor:pointer}
+.chips input{position:absolute;inset:0;opacity:0;min-height:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chips span{display:block;padding:10px 15px;border:1.5px solid var(--line);border-radius:99px;background:#fff}
+.chips input:checked+span{background:var(--navy);border-color:var(--navy);color:#fff}
+:focus-visible,.chips input:focus-visible+span{outline:3px solid var(--coral);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:11px 20px;border-radius:12px;border:1.5px solid var(--navy);background:transparent;color:var(--navy);font:700 17px "Nunito Sans",system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.btn.main{background:var(--sun);border-color:var(--sun)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.step{background:#fff;border-radius:16px;padding:20px;margin-bottom:16px;display:grid;gap:12px}
+details summary{cursor:pointer;font-weight:700;padding:6px 0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--sand);padding:14px;border-radius:10px;font-size:14px;margin:8px 0 0}
+.msg{font-weight:700;min-height:1.5em}.msg.err{color:#A5321A}
+.tools{display:grid;gap:14px;margin-bottom:18px}
+.offers{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));align-items:start}
+.offer{background:#fff;border-radius:16px;padding:20px;display:grid;gap:12px;min-width:0;overflow-wrap:anywhere}
+.offer.fav{box-shadow:inset 0 0 0 3px var(--sun)}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:start}
+.kind{color:var(--soft);font-size:15px}
+.star{flex:none;width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);background:#fff;color:var(--navy);font-size:23px;line-height:1;cursor:pointer}
+.star[aria-pressed=true]{background:var(--sun);border-color:var(--sun)}
+.price{font:600 34px/1 Fredoka,sans-serif;font-variant-numeric:tabular-nums}
+.price small{font:400 16px "Nunito Sans",sans-serif}
+.tag{display:inline-block;border-radius:99px;padding:3px 11px;font-size:15px;font-weight:700;background:var(--aqua)}
+.tag.over{background:#FBD5CA}
+.offer dl{margin:0;display:grid;gap:8px}.offer dt{font-weight:700;font-size:15px}.offer dd{margin:0}
+.empty{background:var(--shell);border-radius:16px;padding:28px 20px;display:grid;gap:14px;justify-items:start}
+.note{color:var(--soft);font-size:15px;margin-top:18px;max-width:70ch}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Agent voyage</h1>
+<p>Quelques questions, une recherche dans ton Claude, et les offres côte à côte.</p>
+<nav role="tablist" aria-label="Étapes">
+<button role="tab" id="t1" aria-controls="p1">1. Envies</button>
+<button role="tab" id="t2" aria-controls="p2">2. Claude</button>
+<button role="tab" id="t3" aria-controls="p3">3. Offres</button>
+</nav></div></header>
+<main class="wrap">
+
+<section id="p1" role="tabpanel" aria-labelledby="t1">
+<h2>Ton voyage</h2><p class="lead">Seuls le départ, les dates et le budget sont obligatoires.</p>
+<form id="form">
+<div class="grid">
+<label class="f">Départ de<input name="depart" value="Paris" required></label>
+<label class="f">Destination<input name="destination" placeholder="Laisse vide pour des idées"></label>
+<label class="f">Aller<input type="date" name="aller" required></label>
+<label class="f">Retour<input type="date" name="retour" required></label>
+<label class="f">Voyageurs<input type="number" name="voyageurs" min="1" max="20" value="2" required></label>
+<label class="f">Chambres<input type="number" name="chambres" min="1" max="10" value="1" required></label>
+<label class="f">Budget max par personne (€)<input type="number" name="budget" min="50" step="50" value="1500" required></label>
+<label class="f">Note minimale<select name="note"><option value="8">8/10</option><option value="8.5" selected>8,5/10</option><option value="9">9/10</option></select></label>
+</div>
+<fieldset><legend>Ambiance</legend><div class="chips" data-chips="ambiance" data-list="Plage et soleil|Repos|Nature|Ville et culture|Montagne|Fête"></div></fieldset>
+<fieldset><legend>Activités</legend><div class="chips" data-chips="activites" data-list="Plongée|Snorkeling|Visite d’îles|Excursions guidées|Spa|Sports|Randonnée|Gastronomie"></div></fieldset>
+<fieldset><legend>Formule</legend><div class="chips">
+<label><input type="radio" name="formule" value="comparer" checked><span>Comparer les deux</span></label>
+<label><input type="radio" name="formule" value="package"><span>Tout compris en un achat</span></label>
+<label><input type="radio" name="formule" value="compose"><span>Composé moi-même</span></label></div></fieldset>
+<label class="f">Autre chose à savoir ?<textarea name="souhaits" placeholder="Vol direct, lits séparés, animation en français…"></textarea></label>
+<div><button class="btn main">Préparer la recherche</button></div>
+</form></section>
+
+<section id="p2" role="tabpanel" aria-labelledby="t2" hidden>
+<h2>La recherche avec Claude</h2><p class="lead">Elle se fait dans ton compte Claude, sans clé ni réglage.</p>
+<div class="step"><h3>Lance la recherche</h3>
+<p>Claude s’ouvre avec la demande déjà écrite. Vérifie que la recherche web est active, puis envoie.</p>
+<div class="row"><a class="btn main" id="open" target="_blank" rel="noopener">Ouvrir dans Claude</a><button class="btn" id="copy">Copier la demande</button></div>
+<p class="msg" id="copymsg" role="status"></p>
+<details><summary>Voir la demande</summary><pre id="prompt"></pre></details></div>
+<div class="step"><h3>Rapporte les offres</h3>
+<p>Copie le bloc de code à la fin de la réponse, ou toute la réponse, et colle ici.</p>
+<label class="f">Réponse de Claude<textarea id="paste" spellcheck="false"></textarea></label>
+<div class="row"><button class="btn main" id="load">Afficher les offres</button><button class="btn" data-import>Importer un fichier</button></div>
+<p class="msg" id="loadmsg" role="status"></p></div></section>
+
+<section id="p3" role="tabpanel" aria-labelledby="t3" hidden>
+<h2 id="title">Les offres</h2><p class="lead" id="sub"></p>
+<div id="none" class="empty"><h3>Aucune offre pour l’instant</h3><p>Lance une recherche avec Claude, ou importe un voyage enregistré.</p>
+<div class="row"><button class="btn main" data-go="1">Commencer</button><button class="btn" data-import>Importer un fichier</button></div></div>
+<div id="some" hidden>
+<div class="tools">
+<div class="chips" role="group" aria-label="Filtrer">
+<label><input type="radio" name="filtre" value="tous" checked><span>Toutes</span></label>
+<label><input type="radio" name="filtre" value="package"><span>Tout compris</span></label>
+<label><input type="radio" name="filtre" value="compose"><span>Composées</span></label>
+<label><input type="radio" name="filtre" value="favoris"><span>Favoris</span></label></div>
+<div class="row"><label class="f" style="flex:0 1 220px">Trier par<select id="tri"><option value="prix">Prix</option><option value="note">Note des clients</option></select></label></div></div>
+<div class="offers" id="offers"></div><p id="nomatch" hidden>Aucune offre dans ce filtre.</p>
+<p class="note">Les prix changent vite. Vérifie le total, les bagages et l’annulation sur le site avant de payer.</p>
+<div class="row" style="margin-top:18px"><button class="btn" id="export">Enregistrer le voyage</button><button class="btn" data-import>Importer un fichier</button><button class="btn" id="clear">Effacer les offres</button></div>
+<p class="msg" id="offermsg" role="status"></p>
+</div></section>
+<input type="file" id="file" accept=".json,application/json" hidden>
+</main>
+<script>
+"use strict";
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const store={get(k){try{return JSON.parse(localStorage.getItem("agent-voyage-"+k))}catch{return null}},set(k,v){try{localStorage.setItem("agent-voyage-"+k,JSON.stringify(v))}catch{}}};
+const form=$("#form");
+let trip=null,favs=new Set();
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const euro=n=>new Intl.NumberFormat("fr-FR",{maximumFractionDigits:0}).format(n)+"\u00a0€";
+const day=d=>{const x=new Date(d+"T12:00:00");return isNaN(x)?String(d):x.toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"})};
+
+for(const box of $$("[data-chips]"))for(const v of box.dataset.list.split("|")){
+  const l=el("label"),i=el("input");i.type="checkbox";i.name=box.dataset.chips;i.value=v;l.append(i,el("span","",v));box.append(l)}
+
+function go(n){for(const i of[1,2,3]){$("#p"+i).hidden=i!==n;$("#t"+i).setAttribute("aria-selected",i===n);$("#t"+i).tabIndex=i===n?0:-1}
+  if(n===2)makePrompt();scrollTo(0,0)}
+$$("nav button").forEach((b,i)=>{b.onclick=()=>{if(i===1&&!check())return;go(i+1)};
+  b.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){const n=$$("nav button")[(i+d+3)%3];n.focus()}}});
+$$("[data-go]").forEach(b=>b.onclick=()=>go(+b.dataset.go));
+
+const read=()=>{const f=new FormData(form),o=Object.fromEntries(f);o.ambiance=f.getAll("ambiance");o.activites=f.getAll("activites");return o};
+function fill(o){for(const[k,v]of Object.entries(o||{}))for(const e of form.querySelectorAll(`[name="${CSS.escape(k)}"]`)){
+  if(e.type==="checkbox")e.checked=[].concat(v).includes(e.value);else if(e.type==="radio")e.checked=e.value===v;else e.value=v??""}}
+function check(){const r=form.retour;r.setCustomValidity(form.aller.value&&r.value&&r.value<=form.aller.value?"Le retour doit être après l’aller.":"");
+  if(form.checkValidity())return true;go(1);form.reportValidity();return false}
+form.oninput=()=>{form.retour.setCustomValidity("");store.set("envies",read())};
+form.onsubmit=e=>{e.preventDefault();if(check())go(2)};
+
+function makePrompt(){
+  const o=read(),types={comparer:"Compare des séjours tout compris en un seul achat et des voyages composés (vol + hôtel réservés séparément).",package:"Cherche seulement des séjours tout compris en un seul achat.",compose:"Cherche seulement des voyages composés : vol + hôtel réservés séparément."};
+  const t=`Tu es mon agent de voyage. Cherche sur le web, à mes dates exactes, les meilleures offres pour ce voyage.
+
+Départ : ${o.depart}
+Destination : ${o.destination||"à me proposer selon la météo et le budget"}
+Dates : du ${day(o.aller)} au ${day(o.retour)}
+Voyageurs : ${o.voyageurs}, dans ${o.chambres} chambre(s)
+Budget maximum par personne, transport compris : ${o.budget} €
+Ambiance : ${o.ambiance.join(", ")||"pas de préférence"}
+Activités voulues, sur place ou proposées par l'hôtel : ${o.activites.join(", ")||"pas de préférence"}
+Note client minimale : ${o.note}/10
+${o.souhaits?"À savoir : "+o.souhaits+"\n":""}
+${types[o.formule]}
+
+Règles :
+- Propose 3 à 6 offres. Lis le prix sur la page de l'offre, pas dans un résumé de recherche.
+- Donne le prix complet : taxes et frais compris. Mets dans "en_plus" ce qui reste à payer (bagages, visa, transferts, excursions).
+- N'invente rien. Si une information n'est pas vérifiée, mets null ou écris-le dans "a_verifier".
+- Donne un lien direct https vers chaque page consultée.
+- Indique les défauts de chaque offre, pas seulement ses qualités.
+
+Commence par ta recommandation en trois phrases. Termine par un seul bloc de code JSON, exactement dans ce format, avec des nombres sans symbole :
+
+{"titre":"","recherche_le":"AAAA-MM-JJ","voyageurs":${+o.voyageurs},"budget_par_personne":${+o.budget},"offres":[{"nom":"","type":"package ou compose","destination":"","dates":"","prix_par_personne":0,"prix_total":0,"note_sur_10":0,"nombre_avis":0,"source_note":"","pourquoi":"","inclus":[""],"en_plus":[""],"activites":[""],"a_verifier":[""],"annulation":"","liens":[{"texte":"","url":"https://"}]}]}`;
+  $("#prompt").textContent=t;$("#open").href="https://claude.ai/new?q="+encodeURIComponent(t)}
+$("#copy").onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText($("#prompt").textContent)}catch{ok=false}
+  if(!ok){$("#p2 details").open=true;getSelection().selectAllChildren($("#prompt"))}
+  $("#copymsg").textContent=ok?"Demande copiée.":"Copie bloquée : le texte est sélectionné, copie-le à la main."};
+
+/* Trouve le JSON même au milieu d'une réponse complète. */
+function extract(s){
+  const tries=[s,...[...s.matchAll(/```(?:json)?\s*([\s\S]*?)```/gi)].map(m=>m[1]).reverse()];
+  const a=s.search(/\{\s*"titre"/),b=s.lastIndexOf("}");if(a>=0&&b>a)tries.push(s.slice(a,b+1));
+  for(const t of tries){try{const o=JSON.parse(t);if(o&&Array.isArray(o.offres))return o}catch{}}
+  return null}
+const num=v=>{if(v==null||v==="")return null;const n=typeof v==="number"?v:parseFloat(String(v).replace(/[\s\u00a0\u202f€]/g,"").replace(",","."));return Number.isFinite(n)&&n>0?n:null};
+const list=v=>(Array.isArray(v)?v:v?[v]:[]).filter(x=>typeof x==="string"&&x.trim());
+const txt=v=>typeof v==="string"||typeof v==="number"?String(v):"";
+const safe=u=>{try{const x=new URL(u);return x.protocol==="https:"||x.protocol==="http:"?x.href:null}catch{return null}};
+function clean(o){return{titre:txt(o.titre)||"Les offres",recherche_le:txt(o.recherche_le),voyageurs:num(o.voyageurs),budget_par_personne:num(o.budget_par_personne),
+  offres:o.offres.filter(x=>x&&typeof x==="object"&&txt(x.nom)).map(x=>({nom:txt(x.nom),type:/pack/i.test(txt(x.type))?"package":"compose",destination:txt(x.destination),dates:txt(x.dates),
+  prix_par_personne:num(x.prix_par_personne),prix_total:num(x.prix_total),note_sur_10:num(x.note_sur_10),nombre_avis:num(x.nombre_avis),source_note:txt(x.source_note),pourquoi:txt(x.pourquoi),
+  inclus:list(x.inclus),en_plus:list(x.en_plus),activites:list(x.activites),a_verifier:list(x.a_verifier),annulation:txt(x.annulation),
+  liens:(Array.isArray(x.liens)?x.liens:[]).map(l=>({texte:txt(l&&l.texte)||"Voir l’offre",url:safe(l&&l.url)})).filter(l=>l.url)}))}}
+function take(s,msg){const o=extract(s),c=o&&clean(o);
+  if(!c||!c.offres.length){msg.className="msg err";msg.textContent="Je ne trouve pas d’offres dans ce texte. Copie le bloc de code entier, de la première à la dernière accolade.";return}
+  msg.textContent="";trip=c;favs=new Set();save();$("#paste").value="";$("[name=filtre][value=tous]").checked=true;render();go(3)}
+const save=()=>{store.set("voyage",trip);store.set("favoris",[...favs])};
+$("#load").onclick=()=>take($("#paste").value,$("#loadmsg"));
+const importMsg=$("#loadmsg");
+$$("[data-import]").forEach(b=>b.onclick=()=>$("#file").click());
+$("#file").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;const s=await f.text();take(s,importMsg);if(importMsg.textContent)go(2)};
+$("#export").onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify(trip,null,2)],{type:"application/json"})),a=el("a");a.href=u;a.download="voyage.json";a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)};
+let armed=0;
+$("#clear").onclick=e=>{const b=e.currentTarget;if(Date.now()-armed>5000){armed=Date.now();b.textContent="Confirmer l’effacement";setTimeout(()=>b.textContent="Effacer les offres",5000);return}
+  armed=0;trip=null;favs.clear();save();b.textContent="Effacer les offres";render()};
+$$("[name=filtre]").forEach(r=>r.onchange=render);$("#tri").onchange=render;
+
+function card(o,i){
+  const c=el("article","offer"+(favs.has(i)?" fav":"")),top=el("div","top"),h=el("div"),s=el("button","star",favs.has(i)?"★":"☆");
+  h.append(el("h3","",o.nom),el("p","kind",[o.type==="package"?"Tout compris en un achat":"Voyage composé",o.destination,o.dates].filter(Boolean).join(" · ")));
+  s.setAttribute("aria-pressed",favs.has(i));s.setAttribute("aria-label","Favori : "+o.nom);
+  s.onclick=()=>{favs.has(i)?favs.delete(i):favs.add(i);save();render();$(`[data-i="${i}"] .star`)?.focus()};
+  c.dataset.i=i;top.append(h,s);c.append(top);
+  const p=el("p","price",o.prix_par_personne?euro(o.prix_par_personne):"Prix à confirmer");
+  if(o.prix_par_personne)p.append(el("small",""," par personne"+(o.prix_total?", "+euro(o.prix_total)+" au total":"")));c.append(p);
+  const r=el("div","row"),b=trip.budget_par_personne;
+  if(b&&o.prix_par_personne){const d=o.prix_par_personne-b;r.append(el("span","tag"+(d>0?" over":""),d>0?euro(d)+" au-dessus du budget":"Dans le budget"))}
+  if(o.note_sur_10)r.append(el("span","",o.note_sur_10.toLocaleString("fr-FR")+"/10"+(o.nombre_avis?" ("+o.nombre_avis.toLocaleString("fr-FR")+" avis"+(o.source_note?", "+o.source_note:"")+")":o.source_note?" ("+o.source_note+")":"")));
+  if(r.childNodes.length)c.append(r);
+  if(o.pourquoi)c.append(el("p","",o.pourquoi));
+  const dl=el("dl"),add=(k,v)=>{if(v){const g=el("div");g.append(el("dt","",k),el("dd","",v));dl.append(g)}};
+  add("Compris",o.inclus.join(" · "));add("À payer en plus",o.en_plus.join(" · "));add("Activités",o.activites.join(" · "));add("Annulation",o.annulation);add("À vérifier",o.a_verifier.join(" · "));
+  c.append(dl);
+  if(o.liens.length){const l=el("div","row");o.liens.forEach((x,n)=>{const a=el("a","btn"+(n?"":" main"),x.texte);a.href=x.url;a.target="_blank";a.rel="noopener noreferrer";l.append(a)});c.append(l)}
+  return c}
+function render(){
+  const has=!!trip;$("#none").hidden=has;$("#some").hidden=!has;$("#title").textContent=has?trip.titre:"Les offres";
+  $("#sub").textContent=has?[trip.voyageurs&&trip.voyageurs+" voyageur"+(trip.voyageurs>1?"s":""),trip.budget_par_personne&&"budget "+euro(trip.budget_par_personne)+" par personne",trip.recherche_le&&"prix relevés le "+day(trip.recherche_le)].filter(Boolean).join(", "):"";
+  if(!has)return;
+  const f=$("[name=filtre]:checked").value,note=$("#tri").value==="note";
+  const l=trip.offres.map((o,i)=>[o,i]).filter(([o,i])=>f==="tous"||(f==="favoris"?favs.has(i):o.type===f))
+    .sort(([a],[b])=>note?(b.note_sur_10||0)-(a.note_sur_10||0):(a.prix_par_personne||1e9)-(b.prix_par_personne||1e9));
+  $("#offers").replaceChildren(...l.map(x=>card(...x)));$("#nomatch").hidden=l.length>0}
+
+fill(store.get("envies"));
+{const t=store.get("voyage");if(t&&Array.isArray(t.offres)){trip=clean(t);favs=new Set(store.get("favoris")||[])}}
+render();go(trip?3:1);
+</script>
+</body>
+</html>
