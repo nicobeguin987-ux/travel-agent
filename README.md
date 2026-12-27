@@ -1,6 +1,10 @@
 # Agent voyage
 
-Une petite app web pour trouver et comparer des vacances : un questionnaire, une recherche dans Claude, puis les offres côte à côte (prix par personne, note, ce qui est compris, ce qui reste à payer, liens).
+Une petite app web pour trouver et comparer des vacances : un questionnaire, une recherche dans Claude, puis les offres côte à côte. Deux modes : tout le voyage, ou juste les vols.
+
+- **Aéroports proches** : choisis tous ceux que tu acceptes, et un retour depuis une autre ville si tu veux.
+- **Liens** : l'app crée elle-même les recherches Google Flights, Kayak et hôtel à tes dates.
+- **Vols** : à réserver auprès de la compagnie. Les liens de vols des revendeurs sont écartés.
 
 ## Mettre en ligne avec GitHub Pages
 
@@ -25,3 +29,4 @@ Avec un compte GitHub gratuit, le dépôt doit être public.
 - Le questionnaire et les offres restent dans ton navigateur.
 - Ne publie pas tes fichiers `voyage.json` : ils contiennent tes dates d'absence.
 - Les polices viennent de Google Fonts.
+- La liste des aéroports vient de [OurAirports](https://ourairports.com/data/) (domaine public).

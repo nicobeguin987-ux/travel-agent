@@ -76,6 +76,30 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);padding:14p
 .offer ul{list-style:none;padding:0}.offer li{position:relative;padding:7px 0 7px 22px}.offer li+li{border-top:1px solid var(--line)}
 .offer li::before{content:"";position:absolute;left:0;top:14px;width:10px;height:10px;border-radius:50%;background:#1B8A55}
 .warn li::before{background:#F59A2C}.bad li::before{background:#DE4B3A}.info li::before{background:#C9C9D2}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}.modes label{position:relative}
+.modes input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.modes span{display:block;height:100%;background:#fff;border-radius:20px;padding:16px;font-size:14px;color:var(--soft);line-height:1.35}
+.modes b{display:block;font-size:17px;font-weight:800;color:var(--ink)}
+.modes input:checked+span{background:var(--brand);color:#E4E3FF}.modes input:checked+span b{color:#fff}.modes input:focus-visible+span{outline:3px solid #FFB800;outline-offset:2px}
+.place+.place{margin-top:14px}.sub{font-size:15px;font-weight:700;color:var(--soft);margin:16px 0 8px}.sub.first{margin-top:0}
+.sugg{margin-top:6px;border:1px solid var(--line);border-radius:15px;overflow:hidden}
+.sugg button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:50px;padding:9px 14px;border:0;background:#fff;text-align:left;font-weight:700;line-height:1.25}
+.sugg button+button{border-top:1px solid var(--line)}.sugg button:active,.sugg button:focus-visible{background:var(--tint)}
+.sugg small{display:block;font-size:14px;font-weight:500;color:var(--soft)}.sugg i{font-style:normal;font-size:14px;font-weight:800;color:var(--brand);flex:none}
+.codes{display:flex;flex-wrap:wrap;gap:8px}.codes:not(:empty){margin-top:10px}.codes p{width:100%;font-size:14px;color:var(--soft)}
+.codes button{min-height:44px;border:0;border-radius:99px;background:var(--bg);padding:8px 14px;font-size:15px;font-weight:700}
+.codes button[aria-pressed=true]{background:var(--tint);color:#2F2CC4}.codes button[aria-pressed=true]::before{content:"✓ "}
+.switch{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line);line-height:1.3;cursor:pointer}.switch b{display:block;font-weight:800}
+.switch input{-webkit-appearance:none;appearance:none;flex:none;width:52px;height:32px;margin:0;border-radius:99px;background:#C9C9D2;position:relative;cursor:pointer;transition:background .15s}
+.switch input::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .15s}
+.switch input:checked{background:var(--brand)}.switch input:checked::after{transform:translateX(20px)}
+#transfert{margin-top:16px}#bar.off{position:static}.place{scroll-margin-top:16px}
+#flightlinks{display:grid;gap:10px;margin-top:14px}#flightlinks>.btn{margin:0}#flightlinks .btn small{display:block;font-size:14px;font-weight:500;opacity:.85}
+.leg{display:grid;grid-template-columns:1fr auto 1fr;gap:4px 10px;align-items:center;padding:12px 0}.leg+.leg{border-top:1px solid var(--line)}
+.leg strong{font-size:21px;font-weight:800;line-height:1.1}.leg .to{text-align:right}.leg .mid{text-align:center;font-size:14px;color:var(--soft);min-width:84px}
+.leg .mid::after{content:"";display:block;height:2px;margin-top:4px;background:var(--line);border-radius:2px}.leg .day{grid-column:1/-1;font-size:14px;color:var(--soft)}
+.hop{background:var(--tint);color:#2F2CC4;border-radius:13px;padding:10px 14px;font-size:15px;font-weight:700}
+@media (prefers-reduced-motion:reduce){.switch input,.switch input::after{transition:none}}
 .empty{text-align:center;padding:34px 22px}.empty .logo{width:84px;height:84px;border-radius:22px;margin-bottom:16px}.empty p{margin:8px 0 20px}
 .tools{margin-bottom:16px}.tools select{padding-right:40px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314131A' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center/18px}.tools .btn{width:auto}
 </style>
@@ -86,22 +110,43 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);padding:14p
 <section id="p1" role="tabpanel" aria-labelledby="t1">
 <h2>On part où ?</h2><p class="lead">Dis-moi tes envies, Claude cherche les offres.</p>
 <form id="form">
+<div class="modes" role="radiogroup" aria-label="Que cherches-tu ?">
+<label><input type="radio" name="mode" value="voyage" checked><span><b>Tout le voyage</b>Vols, hôtel, activités</span></label>
+<label><input type="radio" name="mode" value="vols"><span><b>Juste les vols</b>Les meilleurs billets</span></label></div>
 <div class="card"><h3>Le trajet</h3>
-<label class="field">Départ de<input name="depart" value="Paris" required></label>
-<label class="field">Destination<input name="destination" placeholder="Vide = donne-moi des idées"></label></div>
+<div class="place" id="dep"><label class="field">Départ de<input name="depart" autocomplete="off" autocapitalize="words" enterkeyhint="done" placeholder="Ville, pays ou code" required></label><div class="sugg" hidden></div><div class="codes"></div></div>
+<div class="place" id="arr"><label class="field">Destination<input name="destination" autocomplete="off" autocapitalize="words" enterkeyhint="done" placeholder="Vide = donne-moi des idées"></label><div class="sugg" hidden></div><div class="codes"></div></div></div>
 <div class="card"><h3>Les dates <span class="soft" id="nuits"></span></h3><div class="two">
 <label class="field">Aller<input type="date" name="aller" required></label>
-<label class="field">Retour<input type="date" name="retour" required></label></div></div>
-<div class="card"><div class="line"><label for="voyageurs">Voyageurs</label><div class="stepper"><button type="button" data-for="voyageurs" data-step="-1" aria-label="Moins, voyageurs">−</button><input id="voyageurs" type="number" name="voyageurs" min="1" max="20" value="2" required inputmode="numeric"><button type="button" data-for="voyageurs" data-step="1" aria-label="Plus, voyageurs">+</button></div></div><div class="line"><label for="chambres">Chambres</label><div class="stepper"><button type="button" data-for="chambres" data-step="-1" aria-label="Moins, chambres">−</button><input id="chambres" type="number" name="chambres" min="1" max="10" value="1" required inputmode="numeric"><button type="button" data-for="chambres" data-step="1" aria-label="Plus, chambres">+</button></div></div></div>
+<label class="field">Retour<input type="date" name="retour" required></label></div>
+<p class="sub">Dates flexibles</p><div class="chips">
+<label><input type="radio" name="flex" value="0" checked><span>Non</span></label>
+<label><input type="radio" name="flex" value="1"><span>± 1 jour</span></label>
+<label><input type="radio" name="flex" value="3"><span>± 3 jours</span></label></div></div>
+<div class="card"><h3>Les vols</h3>
+<p class="sub first">Escales</p><div class="chips">
+<label><input type="radio" name="escales" value="0"><span>Direct</span></label>
+<label><input type="radio" name="escales" value="1"><span>1 maximum</span></label>
+<label><input type="radio" name="escales" value="" checked><span>Peu importe</span></label></div>
+<p class="sub">Bagage</p><div class="chips">
+<label><input type="radio" name="bagage" value="petit sac"><span>Petit sac</span></label>
+<label><input type="radio" name="bagage" value="valise cabine" checked><span>Cabine</span></label>
+<label><input type="radio" name="bagage" value="valise en soute"><span>Soute</span></label></div>
+<label class="switch"><span><b>Repartir d’un autre aéroport</b><span class="soft">Par exemple, aller à Venise et retour de Vérone</span></span><input type="checkbox" name="mixte" value="oui"></label>
+<div id="transfert"><p class="hop" id="mixtehint" style="margin-bottom:14px">Coche au moins deux aéroports sous ta destination.</p><p class="sub first">Trajet maximum entre les deux</p><div class="chips">
+<label><input type="radio" name="trajet" value="1 h"><span>1 h</span></label>
+<label><input type="radio" name="trajet" value="2 h" checked><span>2 h</span></label>
+<label><input type="radio" name="trajet" value="3 h"><span>3 h</span></label></div></div></div>
+<div class="card"><div class="line"><label for="voyageurs">Voyageurs</label><div class="stepper"><button type="button" data-for="voyageurs" data-step="-1" aria-label="Moins, voyageurs">−</button><input id="voyageurs" type="number" name="voyageurs" min="1" max="20" value="2" required inputmode="numeric"><button type="button" data-for="voyageurs" data-step="1" aria-label="Plus, voyageurs">+</button></div></div><div class="line" data-only="voyage"><label for="chambres">Chambres</label><div class="stepper"><button type="button" data-for="chambres" data-step="-1" aria-label="Moins, chambres">−</button><input id="chambres" type="number" name="chambres" min="1" max="10" value="1" required inputmode="numeric"><button type="button" data-for="chambres" data-step="1" aria-label="Plus, chambres">+</button></div></div></div>
 <div class="card"><div class="budget"><label for="budget">Budget max</label><output id="budgetout" for="budget"></output></div>
-<input type="range" id="budget" name="budget" min="200" max="5000" step="50" value="1500"><p class="soft">Par personne, transport compris</p></div>
-<fieldset class="card"><legend>L’ambiance</legend><div class="chips" data-chips="ambiance" data-list="Plage et soleil|Repos|Nature|Ville et culture|Montagne|Fête"></div></fieldset>
-<fieldset class="card"><legend>Les activités</legend><div class="chips" data-chips="activites" data-list="Plongée|Snorkeling|Visite d’îles|Excursions guidées|Spa|Sports|Randonnée|Gastronomie"></div></fieldset>
-<fieldset class="card"><legend>La formule</legend><div class="chips">
+<input type="range" id="budget" name="budget" min="200" max="5000" step="50" value="1500"><p class="soft" id="budgethint"></p></div>
+<fieldset class="card" data-only="voyage"><legend>L’ambiance</legend><div class="chips" data-chips="ambiance" data-list="Plage et soleil|Repos|Nature|Ville et culture|Montagne|Fête"></div></fieldset>
+<fieldset class="card" data-only="voyage"><legend>Les activités</legend><div class="chips" data-chips="activites" data-list="Plongée|Snorkeling|Visite d’îles|Excursions guidées|Spa|Sports|Randonnée|Gastronomie"></div></fieldset>
+<fieldset class="card" data-only="voyage"><legend>La formule</legend><div class="chips">
 <label><input type="radio" name="formule" value="comparer" checked><span>Comparer les deux</span></label>
 <label><input type="radio" name="formule" value="package"><span>Tout compris</span></label>
 <label><input type="radio" name="formule" value="compose"><span>Composé moi-même</span></label></div></fieldset>
-<fieldset class="card"><legend>Note minimale des clients</legend><div class="chips">
+<fieldset class="card" data-only="voyage"><legend>Note minimale des clients</legend><div class="chips">
 <label><input type="radio" name="note" value="8"><span>8/10</span></label>
 <label><input type="radio" name="note" value="8.5" checked><span>8,5/10</span></label>
 <label><input type="radio" name="note" value="9"><span>9/10</span></label></div></fieldset>
@@ -110,13 +155,15 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);padding:14p
 </form></section>
 
 <section id="p2" role="tabpanel" aria-labelledby="t2" hidden>
-<h2>Claude cherche</h2><p class="lead">La recherche se fait dans ton compte Claude.</p>
-<div class="card"><h3>1. Lance la recherche</h3>
+<h2>La recherche</h2><p class="lead" id="recap"></p>
+<div class="card" id="direct"><h3>Les vols en direct</h3><p>Les prix du moment, sur les comparateurs.</p><div id="flightlinks"></div>
+<p class="soft" style="margin-top:12px">Si Google s’ouvre sans les aéroports, recharge la page ou passe par Kayak.</p></div>
+<div class="card"><h3>Demande à Claude de comparer</h3>
 <p style="margin-bottom:14px">Ta demande est déjà écrite. Vérifie que la recherche web est active, puis envoie.</p>
 <a class="btn main" id="open" target="_blank" rel="noopener">Ouvrir dans Claude</a><button class="btn" id="copy">Copier la demande</button>
 <p class="msg" id="copymsg" role="status"></p>
 <details><summary>Voir la demande</summary><pre id="prompt"></pre></details></div>
-<div class="card"><h3>2. Rapporte les offres</h3>
+<div class="card"><h3>Rapporte les offres</h3>
 <label class="field">Colle ici la réponse de Claude<textarea id="paste" spellcheck="false"></textarea></label>
 <button class="btn main" id="load" style="margin-top:14px">Afficher les offres</button><button class="btn" data-import>Importer un fichier</button>
 <p class="msg" id="loadmsg" role="status"></p></div></section>
@@ -126,30 +173,81 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);padding:14p
 <div id="none" class="card empty"><svg class="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" fill="#fff"/><g transform="translate(256 256) scale(1.1) translate(-256 -260)"><path d="M244 100V316H104A216 216 0 0 1 244 100Z" fill="#4340F2"/><circle cx="336" cy="238" r="78" fill="#FF5B3A"/><path d="M104 340H408A152 96 0 0 1 256 420 152 96 0 0 1 104 340Z" fill="#1D1466"/></g></svg><h3>Aucune offre pour l’instant</h3><p>Lance une recherche, ou importe un voyage enregistré.</p>
 <button class="btn main" data-go="1">Commencer</button><button class="btn" data-import>Importer un fichier</button></div>
 <div id="some" hidden>
-<div class="tools"><div class="chips filters" role="group" aria-label="Filtrer">
-<label><input type="radio" name="filtre" value="tous" checked><span>Toutes</span></label>
-<label><input type="radio" name="filtre" value="package"><span>Tout compris</span></label>
-<label><input type="radio" name="filtre" value="compose"><span>Composées</span></label>
-<label><input type="radio" name="filtre" value="favoris"><span>Favoris</span></label></div>
+<div class="tools"><div class="chips filters" id="filtres" role="group" aria-label="Filtrer"></div>
 <label class="field" style="margin-top:14px">Trier par<select id="tri"><option value="prix">Prix, du moins cher au plus cher</option><option value="note">Note des clients</option></select></label></div>
 <div id="offers"></div><p id="nomatch" class="card" hidden>Aucune offre dans ce filtre.</p>
-<p class="soft" style="margin:4px 4px 18px">La pastille reprend la note des clients. Les prix changent vite : vérifie le total, les bagages et l’annulation avant de payer.</p>
+<p class="soft" style="margin:4px 4px 18px">La pastille reprend la note des clients. Réserve tes vols sur le site de la compagnie, pas chez un revendeur. Les prix changent vite : vérifie le total, les bagages et l’annulation avant de payer.</p>
 <button class="btn" id="export">Enregistrer le voyage</button><button class="btn" data-import>Importer un fichier</button><button class="btn quiet" id="clear">Effacer les offres</button>
 </div></section>
 <input type="file" id="file" accept=".json,application/json" hidden>
 </main>
 <nav role="tablist" aria-label="Étapes">
 <button role="tab" id="t1" aria-controls="p1"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4.5 4.5"/></svg>Envies</button>
-<button role="tab" id="t2" aria-controls="p2"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H10l-5 4v-4H4Z"/><path d="M8 9.5h8M8 12.5h5"/></svg>Claude</button>
+<button role="tab" id="t2" aria-controls="p2"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H10l-5 4v-4H4Z"/><path d="M8 9.5h8M8 12.5h5"/></svg>Recherche</button>
 <button role="tab" id="t3" aria-controls="p3"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="2.5"/><path d="M8.5 8V5.5A1.5 1.5 0 0 1 10 4h4a1.5 1.5 0 0 1 1.5 1.5V8M8 8v12M16 8v12"/></svg>Offres</button>
 </nav>
+<script src="airports.js?v=4"></script>
 <script>
 "use strict";
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const store={get(k){try{return JSON.parse(localStorage.getItem("agent-voyage-"+k))}catch{return null}},set(k,v){try{localStorage.setItem("agent-voyage-"+k,JSON.stringify(v))}catch{}}};
-const form=$("#form");
-let trip=null,favs=new Set();
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const form=$("#form");
+/* ---- Aéroports ---- */
+const norm=t=>t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+const GROUPS=["Paris","Londres","Milan","Rome","New York","Tokyo","Bangkok","Istanbul","Bruxelles","Osaka","Séoul","Pékin","Shanghai","Taipei","Tenerife","Stockholm","Washington","Chicago","Rio de Janeiro","Buenos Aires","Dubaï","Varsovie","Francfort","Le Caire","Cappadoce","Cap-Vert"];
+const METRO={Paris:"PAR",Londres:"LON",Milan:"MIL",Rome:"ROM","New York":"NYC",Tokyo:"TYO",Osaka:"OSA","Séoul":"SEL","Pékin":"BJS",Stockholm:"STO",Washington:"WAS",Chicago:"CHI","Buenos Aires":"BUE"};
+let pays;try{const d=new Intl.DisplayNames(["fr"],{type:"region"});pays=c=>d.of(c)}catch{pays=c=>c}
+const AP=(window.AIRPORTS_LIST=AIRPORTS).map(([code,ville,cc,lat,lon,rang,alt])=>({code,ville,cc,lat,lon,rang,pays:pays(cc),groupe:rang===2&&GROUPS.find(g=>ville.startsWith(g+" "))||"",cle:norm(ville),tout:norm(ville+" "+alt+" "+code)}));
+const BY=Object.fromEntries(AP.map(a=>[a.code,a]));
+const km=(a,b)=>{const R=Math.PI/180,x=Math.sin((b.lat-a.lat)*R/2)**2+Math.cos(a.lat*R)*Math.cos(b.lat*R)*Math.sin((b.lon-a.lon)*R/2)**2;return 12742*Math.asin(Math.sqrt(x))};
+function find(q){
+  const n=norm(q);if(n.length<2)return[];const out=[];
+  for(const g of GROUPS)if(norm(g).startsWith(n)){const l=AP.filter(a=>a.groupe===g);out.push({nom:g,detail:"Tous les aéroports",codes:l.map(a=>a.code)})}
+  const cs=new Map();for(const a of AP)if(norm(a.pays).startsWith(n)&&n.length>2)(cs.get(a.pays)||cs.set(a.pays,[]).get(a.pays)).push(a);
+  for(const[p,l]of[...cs].slice(0,2))out.push({nom:p,detail:"Principaux aéroports",codes:l.sort((a,b)=>b.rang-a.rang).slice(0,4).map(a=>a.code)});
+  const sc=a=>a.code.toLowerCase()===n?100:a.cle===n?60:a.cle.startsWith(n)?40:(" "+a.tout).includes(" "+n)?15:0;
+  const l=AP.map(a=>[sc(a),a]).filter(x=>x[0]).sort((x,y)=>(y[0]+y[1].rang*12)-(x[0]+x[1].rang*12)).slice(0,6);
+  for(const[,a]of l)out.push({nom:a.ville,detail:a.pays,codes:[a.code]});
+  return out.slice(0,6)}
+const lieux={dep:{on:[],pres:[]},arr:{on:[],pres:[]}};
+function near(codes){const s=codes.map(c=>BY[c]).filter(Boolean);
+  return AP.filter(a=>a.rang&&!codes.includes(a.code)).map(a=>[Math.min(...s.map(x=>km(x,a))),a]).filter(x=>x[0]<=170).sort((a,b)=>a[0]-b[0]).slice(0,5).map(([d,a])=>[a.code,Math.round(d)])}
+function pick(id,o){lieux[id]={on:[...o.codes],base:[...o.codes],pres:near(o.codes)};form[id==="dep"?"depart":"destination"].value=o.nom;$("#"+id+" .sugg").hidden=true;codes(id);keep()}
+function codes(id){const L=lieux[id],box=$("#"+id+" .codes");box.replaceChildren();if(!L.base?.length)return;
+  const b=(c,d)=>{const A=BY[c],g=A.groupe,x=el("button","",(g&&!d?A.ville.slice(g.length+1):A.ville)+(d?", "+d+" km":""));x.type="button";x.setAttribute("aria-pressed",L.on.includes(c));
+    x.onclick=()=>{if(L.on.includes(c)){if(L.on.length>1)L.on=L.on.filter(y=>y!==c)}else L.on.push(c);codes(id);keep()};return x};
+  L.base.forEach(c=>box.append(b(c)));
+  if(L.pres.length){box.append(el("p","","Tu acceptes aussi (distance à vol d’oiseau) :"));L.pres.forEach(([c,d])=>box.append(b(c,d)))}}
+for(const id of["dep","arr"]){const i=form[id==="dep"?"depart":"destination"],box=$("#"+id+" .sugg");
+  i.addEventListener("input",()=>{lieux[id]={on:[],pres:[]};codes(id);const l=find(i.value);box.hidden=!l.length;
+    box.replaceChildren(...l.map(o=>{const b=el("button"),t=el("span","",o.nom);b.type="button";t.append(el("small","",o.detail));b.append(t,el("i","",o.codes.slice(0,3).join(" ")));b.onclick=()=>pick(id,o);return b}))});
+  i.addEventListener("focus",()=>{i.select();$("#bar").classList.add("off")});i.addEventListener("blur",()=>$("#bar").classList.remove("off"));
+  i.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();const o=find(i.value)[0];if(o&&!box.hidden)pick(id,o);i.blur()}});
+  i.addEventListener("blur",()=>setTimeout(()=>{if(!$("#"+id).contains(document.activeElement)){box.hidden=true;auto(id)}},180))}
+/* Choisit tout seul quand le texte tapé est exactement une ville, un pays ou un code. */
+function auto(id){const v=form[id==="dep"?"depart":"destination"].value;if(lieux[id].on.length||!v)return;const n=norm(v),o=find(v).find(x=>norm(x.nom)===n||(x.codes.length===1&&x.codes[0].toLowerCase()===n));if(o)pick(id,o)}
+/* ---- Liens de vols : format de Google Flights (paramètre tfs) ---- */
+const vi=n=>{const o=[];while(n>127){o.push(n&127|128);n>>>=7}o.push(n);return o},I=(f,n)=>[...vi(f<<3),...vi(n)],S=(f,b)=>[...vi(f<<3|2),...vi(b.length),...b],T=t=>[...t].map(c=>c.charCodeAt(0));
+function gflights(legs,pax,type,max){
+  const air=(f,c)=>S(f,[...I(1,1),...S(2,T(c))]);let m=[...I(1,28),...I(2,2)];
+  for(const l of legs)m.push(...S(3,[...S(2,T(l.date)),...(max===""||max==null?[]:I(5,+max)),...l.de.flatMap(c=>air(13,c)),...l.vers.flatMap(c=>air(14,c))]));
+  for(let i=0;i<Math.min(pax,9);i++)m.push(...I(8,1));
+  m.push(...I(9,1),...I(14,1),...S(16,[8,255,255,255,255,255,255,255,255,255,1]),...I(19,type));
+  return"https://www.google.com/travel/flights/search?tfs="+btoa(String.fromCharCode(...m)).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")+"&hl=fr&gl=FR&curr=EUR"}
+function kayak(legs,pax,max){return"https://www.kayak.fr/flights/"+legs.map(l=>l.de+"-"+l.vers+"/"+l.date).join("/")+"/"+pax+"adults?sort=price_a"+(max==="0"?"&fs=stops=0":"")}
+const metro=l=>{const g=BY[l[0]]?.groupe;return g&&METRO[g]&&l.every(c=>BY[c].groupe===g)?METRO[g]:l[0]};
+function routes(o){const D=lieux.dep.on,A=lieux.arr.on;if(!D.length||!A.length)return[];
+  const n=+o.voyageurs,x=o.escales,al={de:D,vers:A,date:o.aller},re={de:A,vers:D,date:o.retour},c=l=>l.join(", "),L=[];
+  L.push({t:"Aller-retour sur Google Flights",d:c(D)+" vers "+c(A),u:gflights([al,re],n,1,x)});
+  if(o.mixte&&A.length>1)L.push({t:"Retour d’un autre aéroport",d:"Google Flights, retour depuis "+c(A),u:gflights([al,re],n,3,x)});
+  L.push({t:"Aller simple",d:c(D)+" vers "+c(A),u:gflights([al],n,2,x)},{t:"Retour simple",d:c(A)+" vers "+c(D),u:gflights([re],n,2,x)});
+  const k=metro(D),as=METRO[BY[A[0]].groupe]&&A.every(z=>BY[z].groupe===BY[A[0]].groupe)?[metro(A)]:A;
+  const pairs=as.flatMap(a=>as.map(b=>[a,b])).filter(([a,b])=>a===b||o.mixte).sort((p,q)=>(p[0]!==p[1])-(q[0]!==q[1])).slice(0,o.mixte?6:4);
+  for(const[a,b]of pairs)L.push({t:"Kayak",d:a===b?k+" "+a+", aller-retour":"aller "+k+" "+a+", retour "+b+" "+k,u:kayak([{de:k,vers:a,date:o.aller},{de:b,vers:k,date:o.retour}],n,x),k:1});
+  return L}
+const keep=()=>{sync();store.set("envies",read())};
+let trip=null,favs=new Set();
 const euro=n=>new Intl.NumberFormat("fr-FR",{maximumFractionDigits:0}).format(n)+"\u00a0€";
 const day=d=>{const x=new Date(d+"T12:00:00");return isNaN(x)?String(d):x.toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"})};
 
@@ -160,45 +258,66 @@ function go(n){for(const i of[1,2,3]){$("#p"+i).hidden=i!==n;$("#t"+i).setAttrib
   if(n===2)makePrompt();$("#bar").hidden=n!==1;scrollTo(0,0)}
 function sync(){
   $("#budgetout").textContent=euro(+form.budget.value);
-  const n=Math.round((new Date(form.retour.value)-new Date(form.aller.value))/864e5);$("#nuits").textContent=n>0?n+" nuit"+(n>1?"s":""):""}
+  const n=Math.round((new Date(form.retour.value)-new Date(form.aller.value))/864e5);$("#nuits").textContent=n>0?n+" nuit"+(n>1?"s":""):"";
+  const vols=form.mode.value==="vols";$$("[data-only=voyage]").forEach(e=>e.hidden=vols);
+  $("#budgethint").textContent=vols?"Par personne, aller-retour avec bagage":"Par personne, transport compris";
+  $("#transfert").hidden=!form.mixte.checked;$("#mixtehint").hidden=!lieux.arr.on.length||lieux.arr.on.length>1}
 $$("[data-step]").forEach(b=>b.onclick=()=>{const i=form[b.dataset.for];b.dataset.step>0?i.stepUp():i.stepDown();form.oninput()});
 $$("nav button").forEach((b,i)=>{b.onclick=()=>{if(i===1&&!check())return;go(i+1)};
   b.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){const n=$$("nav button")[(i+d+3)%3];n.focus()}}});
 $$("[data-go]").forEach(b=>b.onclick=()=>go(+b.dataset.go));
 
-const read=()=>{const f=new FormData(form),o=Object.fromEntries(f);o.ambiance=f.getAll("ambiance");o.activites=f.getAll("activites");return o};
+const read=()=>{const f=new FormData(form),o=Object.fromEntries(f);o.ambiance=f.getAll("ambiance");o.activites=f.getAll("activites");o.lieux=lieux;return o};
 function fill(o){for(const[k,v]of Object.entries(o||{}))for(const e of form.querySelectorAll(`[name="${CSS.escape(k)}"]`)){
-  if(e.type==="checkbox")e.checked=[].concat(v).includes(e.value);else if(e.type==="radio")e.checked=e.value===v;else e.value=v??""}sync()}
+  if(e.type==="checkbox")e.checked=[].concat(v).includes(e.value);else if(e.type==="radio")e.checked=e.value===v;else e.value=v??""}
+  if(o?.lieux)for(const id of["dep","arr"]){const L=o.lieux[id];if(L&&Array.isArray(L.on)&&[...L.on,...(L.base||[])].every(c=>BY[c])){lieux[id]=L;codes(id)}}
+  sync()}
 function check(){const r=form.retour;r.setCustomValidity(form.aller.value&&r.value&&r.value<=form.aller.value?"Le retour doit être après l’aller.":"");
-  if(form.checkValidity())return true;go(1);form.reportValidity();return false}
+  auto("dep");auto("arr");if(form.checkValidity())return true;go(1);form.reportValidity();return false}
 form.oninput=()=>{sync();form.retour.setCustomValidity("");store.set("envies",read())};
 form.onsubmit=e=>{e.preventDefault();if(check())go(2)};
 
 function makePrompt(){
-  const o=read(),types={comparer:"Compare des séjours tout compris en un seul achat et des voyages composés (vol + hôtel réservés séparément).",package:"Cherche seulement des séjours tout compris en un seul achat.",compose:"Cherche seulement des voyages composés : vol + hôtel réservés séparément."};
-  const t=`Tu es mon agent de voyage. Cherche sur le web, à mes dates exactes, les meilleures offres pour ce voyage.
+  const o=read(),vols=o.mode==="vols",R=routes(o),nom=l=>l.map(c=>c+" ("+BY[c].ville+")").join(", "),multi=o.mixte&&(lieux.arr.on.length>1||!lieux.arr.on.length);
+  $("#recap").textContent=[o.depart+(o.destination?" vers "+o.destination:""),day(o.aller)+" au "+day(o.retour),o.voyageurs+" voyageur"+(+o.voyageurs>1?"s":"")].join(", ");
+  $("#direct").hidden=!R.length;
+  const mk=(x,i)=>{const a=el("a","btn"+(i?"":" main")),t=el("span","",x.t);t.append(el("small","",x.d));a.append(t);a.href=x.u;a.target="_blank";a.rel="noopener noreferrer";return a},ks=R.filter(x=>x.k),kd=el("details"),kb=el("div","links");
+  kb.append(...ks.map(x=>mk({t:x.d,d:"Kayak",u:x.u},1)));kd.append(el("summary","","Comparer sur Kayak"),kb);
+  $("#flightlinks").replaceChildren(...R.filter(x=>!x.k).map(mk));if(ks.length)$("#flightlinks").append(kd);
+  const types={comparer:"Compare des séjours tout compris en un seul achat et des voyages composés (vol + hôtel réservés séparément).",package:"Cherche seulement des séjours tout compris en un seul achat.",compose:"Cherche seulement des voyages composés : vol + hôtel réservés séparément."};
+  const t=`Tu es mon agent de voyage. ${vols?"Trouve-moi les meilleurs vols, uniquement les vols, pas d'hôtel.":"Cherche sur le web les meilleures offres pour ce voyage."}
 
-Départ : ${o.depart}
-Destination : ${o.destination||"à me proposer selon la météo et le budget"}
-Dates : du ${day(o.aller)} au ${day(o.retour)}
-Voyageurs : ${o.voyageurs}, dans ${o.chambres} chambre(s)
-Budget maximum par personne, transport compris : ${o.budget} €
-Ambiance : ${o.ambiance.join(", ")||"pas de préférence"}
+Départ : ${o.depart}${lieux.dep.on.length?". Aéroports acceptés : "+nom(lieux.dep.on):""}
+Destination : ${o.destination||"à me proposer selon la météo, le budget et le prix des vols"}${lieux.arr.on.length?". Aéroports acceptés : "+nom(lieux.arr.on):""}
+Dates : du ${day(o.aller)} au ${day(o.retour)}${o.flex!=="0"?", flexibles de "+o.flex+" jour(s) avant ou après":", fixes"}
+Voyageurs : ${o.voyageurs}${vols?"":", dans "+o.chambres+" chambre(s)"}
+Budget maximum par personne${vols?", aller-retour bagage compris":", transport compris"} : ${o.budget} €
+Escales : ${{0:"vol direct uniquement",1:"1 maximum par trajet","":"peu importe"}[o.escales]}
+Bagage : ${o.bagage} par personne
+Retour depuis un autre aéroport : ${o.mixte?"oui, si c'est moins cher ou plus pratique, avec "+o.trajet+" de trajet maximum entre les deux":"non"}
+${vols?"":`Ambiance : ${o.ambiance.join(", ")||"pas de préférence"}
 Activités voulues, sur place ou proposées par l'hôtel : ${o.activites.join(", ")||"pas de préférence"}
 Note client minimale : ${o.note}/10
-${o.souhaits?"À savoir : "+o.souhaits+"\n":""}
-${types[o.formule]}
+`}${o.souhaits?"À savoir : "+o.souhaits+"\n":""}${vols?"":types[o.formule]+"\n"}
+Pour les vols :
+- Cherche sur Google Flights, puis compare avec Kayak ou Skyscanner et vérifie le prix sur le site de la compagnie.
+- Ne me propose aucun vol vendu par Booking, eDreams, Opodo, Gotogate, Kiwi ou une agence du même genre. Je réserve directement auprès de la compagnie.
+- Compare l'aller-retour classique avec deux allers simples, même sur deux compagnies.${multi?`
+- Teste les combinaisons avec un aéroport différent au retour. Compte le temps et le prix du trajet entre les deux, et garde l'idée seulement si elle vaut le coup.`:""}${R.length?`
+- Recherches déjà prêtes. Si Google s'ouvre sans les aéroports, saisis les codes à la main :
+${R.filter(x=>!x.k).map(x=>x.t+" : "+x.u).join("\n")}`:""}
 
 Règles :
-- Propose 3 à 6 offres. Lis le prix sur la page de l'offre, pas dans un résumé de recherche.
-- Donne le prix complet : taxes et frais compris. Mets dans "en_plus" ce qui reste à payer (bagages, visa, transferts, excursions).
-- N'invente rien. Si une information n'est pas vérifiée, mets null ou écris-le dans "a_verifier".
-- Donne un lien direct https vers chaque page consultée.
+- Propose 3 à 6 offres${vols?" vraiment différentes : la moins chère, la plus pratique, le meilleur compromis":""}. Lis le prix sur la page de l'offre, pas dans un résumé de recherche.
+- Donne le prix complet, taxes et bagage demandé compris. Mets dans "en_plus" ce qui reste à payer.
+- N'invente rien. Si tu n'as pas pu lire un prix ou un horaire, mets null et dis-le dans "a_verifier".
+- Dans "liens", mets seulement des pages que tu as ouvertes et qui marchent, jamais une adresse devinée. L'app crée elle-même les liens de vols et d'hôtels à partir de "trajets" et "hotel".
+- Remplis "trajets" avec un élément par vol, aller puis retour, avec les codes d'aéroport à 3 lettres.
 - Indique les défauts de chaque offre, pas seulement ses qualités.
 
 Commence par ta recommandation en trois phrases. Termine par un seul bloc de code JSON, exactement dans ce format, avec des nombres sans symbole :
 
-{"titre":"","recherche_le":"AAAA-MM-JJ","voyageurs":${+o.voyageurs},"budget_par_personne":${+o.budget},"offres":[{"nom":"","type":"package ou compose","destination":"","dates":"","prix_par_personne":0,"prix_total":0,"note_sur_10":0,"nombre_avis":0,"source_note":"","pourquoi":"","inclus":[""],"en_plus":[""],"activites":[""],"a_verifier":[""],"annulation":"","liens":[{"texte":"","url":"https://"}]}]}`;
+{"titre":"","recherche_le":"AAAA-MM-JJ","voyageurs":${+o.voyageurs},"budget_par_personne":${+o.budget},"offres":[{"nom":"","type":"${vols?"vol":"package ou compose"}","destination":"","dates":"","prix_par_personne":0,"prix_total":0,"trajets":[{"date":"AAAA-MM-JJ","de":"CDG","vers":"VCE","depart":"08:20","arrivee":"10:00","compagnie":"","escales":0,"duree":"1 h 40"}],"transfert_aeroports":"",${vols?"":`"hotel":{"nom":"","ville":"","arrivee":"AAAA-MM-JJ","depart":"AAAA-MM-JJ","chambres":${+o.chambres}},"note_sur_10":0,"nombre_avis":0,"source_note":"","activites":[""],`}"pourquoi":"","inclus":[""],"en_plus":[""],"a_verifier":[""],"annulation":"","liens":[{"texte":"","url":"https://"}]}]}`;
   $("#prompt").textContent=t;$("#open").href="https://claude.ai/new?q="+encodeURIComponent(t)}
 $("#copy").onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText($("#prompt").textContent)}catch{ok=false}
   if(!ok){$("#p2 details").open=true;getSelection().selectAllChildren($("#prompt"))}
@@ -214,14 +333,30 @@ const num=v=>{if(v==null||v==="")return null;const n=typeof v==="number"?v:parse
 const list=v=>(Array.isArray(v)?v:v?[v]:[]).filter(x=>typeof x==="string"&&x.trim());
 const txt=v=>typeof v==="string"||typeof v==="number"?String(v):"";
 const safe=u=>{try{const x=new URL(u);return x.protocol==="https:"||x.protocol==="http:"?x.href:null}catch{return null}};
+/* Écarte les vols vendus par des agences à éviter et les simples pages d'accueil. */
+function bad(u){const x=new URL(u),h=x.hostname.replace(/^www\./,"");
+  if(/(^|\.)(edreams|opodo|gotogate|mytrip|kiwi|govoyages|travelgenio)\./.test(h))return true;
+  if(/(^|\.)booking\.com$/.test(h)&&(/^flights\./.test(h)||/^\/flights/.test(x.pathname)))return true;
+  return x.pathname==="/"&&!x.search}
+const ISO=/^\d{4}-\d{2}-\d{2}$/;
+function actions(o){
+  const n=trip.voyageurs||1,L=[],j=o.trajets.filter(t=>ISO.test(t.date));
+  if(j.length&&j.length===o.trajets.length){
+    const legs=j.map(t=>({de:[t.de],vers:[t.vers],date:t.date})),rt=j.length===2&&j[0].de===j[1].vers&&j[0].vers===j[1].de;
+    L.push({texte:"Voir les vols sur Google Flights",url:gflights(legs,n,j.length===1?2:rt?1:3)},{texte:"Comparer sur Kayak",url:kayak(j,n)})}
+  const h=o.hotel;if(h&&ISO.test(h.arrivee)&&ISO.test(h.depart))L.push({texte:"Voir l’hôtel à ces dates",url:"https://www.booking.com/searchresults.fr.html?"+new URLSearchParams({ss:[h.nom,h.ville].filter(Boolean).join(" "),checkin:h.arrivee,checkout:h.depart,group_adults:n,no_rooms:h.chambres,group_children:0})},
+    {texte:"Site de l’hôtel et avis",url:"https://www.google.com/search?hl=fr&q="+encodeURIComponent(h.nom+" "+h.ville+" site officiel avis")});
+  return L}
 function clean(o){return{titre:txt(o.titre)||"Les offres",recherche_le:txt(o.recherche_le),voyageurs:num(o.voyageurs),budget_par_personne:num(o.budget_par_personne),
-  offres:o.offres.filter(x=>x&&typeof x==="object"&&txt(x.nom)).map(x=>({nom:txt(x.nom),type:/pack/i.test(txt(x.type))?"package":"compose",destination:txt(x.destination),dates:txt(x.dates),
+  offres:o.offres.filter(x=>x&&typeof x==="object"&&txt(x.nom)).map(x=>({nom:txt(x.nom),type:/pack/i.test(txt(x.type))?"package":/vol/i.test(txt(x.type))?"vol":"compose",destination:txt(x.destination),dates:txt(x.dates),
   prix_par_personne:num(x.prix_par_personne),prix_total:num(x.prix_total),note_sur_10:num(x.note_sur_10),nombre_avis:num(x.nombre_avis),source_note:txt(x.source_note),pourquoi:txt(x.pourquoi),
-  inclus:list(x.inclus),en_plus:list(x.en_plus),activites:list(x.activites),a_verifier:list(x.a_verifier),annulation:txt(x.annulation),
-  liens:(Array.isArray(x.liens)?x.liens:[]).map(l=>({texte:txt(l&&l.texte)||"Voir l’offre",url:safe(l&&l.url)})).filter(l=>l.url)}))}}
+  inclus:list(x.inclus),en_plus:list(x.en_plus),activites:list(x.activites),a_verifier:list(x.a_verifier),annulation:txt(x.annulation),transfert_aeroports:txt(x.transfert_aeroports),
+  trajets:(Array.isArray(x.trajets)?x.trajets:[]).map(t=>t&&{date:txt(t.date),de:txt(t.de).toUpperCase(),vers:txt(t.vers).toUpperCase(),depart:txt(t.depart),arrivee:txt(t.arrivee),compagnie:txt(t.compagnie),escales:t.escales===0||t.escales==="0"?0:num(t.escales),duree:txt(t.duree)}).filter(t=>t&&/^[A-Z]{3}$/.test(t.de)&&/^[A-Z]{3}$/.test(t.vers)),
+  hotel:x.hotel&&txt(x.hotel.nom)?{nom:txt(x.hotel.nom),ville:txt(x.hotel.ville),arrivee:txt(x.hotel.arrivee),depart:txt(x.hotel.depart),chambres:num(x.hotel.chambres)||1}:null,
+  liens:(Array.isArray(x.liens)?x.liens:[]).map(l=>({texte:txt(l&&l.texte)||"Voir l’offre",url:safe(l&&l.url)})).filter(l=>l.url&&!bad(l.url))}))}}
 function take(s,msg){const o=extract(s),c=o&&clean(o);
   if(!c||!c.offres.length){msg.className="msg err";msg.textContent="Je ne trouve pas d’offres dans ce texte. Copie le bloc de code entier, de la première à la dernière accolade.";return}
-  msg.textContent="";trip=c;favs=new Set();save();$("#paste").value="";$("[name=filtre][value=tous]").checked=true;render();go(3)}
+  msg.textContent="";trip=c;favs=new Set();save();$("#paste").value="";$("#filtres").replaceChildren();$("#filtres").dataset.k="";render();go(3)}
 const save=()=>{store.set("voyage",trip);store.set("favoris",[...favs])};
 $("#load").onclick=()=>take($("#paste").value,$("#loadmsg"));
 const importMsg=$("#loadmsg");
@@ -231,7 +366,7 @@ $("#export").onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify(t
 let armed=0;
 $("#clear").onclick=e=>{const b=e.currentTarget;if(Date.now()-armed>5000){armed=Date.now();b.textContent="Confirmer l’effacement";setTimeout(()=>b.textContent="Effacer les offres",5000);return}
   armed=0;trip=null;favs.clear();save();b.textContent="Effacer les offres";render()};
-$$("[name=filtre]").forEach(r=>r.onchange=render);$("#tri").onchange=render;
+$("#tri").onchange=render;
 
 const level=n=>!n?["none","Sans note"]:n>=9?["a","Excellent"]:n>=8?["b","Très bien"]:n>=7?["c","Correct"]:["d","Moyen"];
 function card(o,i){
@@ -241,10 +376,15 @@ function card(o,i){
   s.setAttribute("aria-pressed",favs.has(i));s.setAttribute("aria-label","Favori : "+o.nom);
   s.onclick=()=>{favs.has(i)?favs.delete(i):favs.add(i);save();render();$(`[data-i="${i}"] .star`)?.focus()};
   top.append(h,s);c.append(top);
+  if(o.trajets.length){const w=el("div");for(const t of o.trajets){const g=el("div","leg"),a=el("div"),m=el("div","mid",t.escales===0?"Direct":t.escales?t.escales+" escale"+(t.escales>1?"s":""):t.duree?"":"Vol"),z=el("div","to");
+      if(t.duree)m.append((m.textContent?", ":"")+t.duree);
+      a.append(el("strong","",t.depart||t.de),el("p","soft",t.depart?t.de:BY[t.de]?.ville||""));z.append(el("strong","",t.arrivee||t.vers),el("p","soft",t.arrivee?t.vers:BY[t.vers]?.ville||""));
+      g.append(el("p","day",[ISO.test(t.date)?day(t.date):t.date,t.compagnie].filter(Boolean).join(", ")),a,m,z);w.append(g)}c.append(w);
+    if(o.transfert_aeroports)c.append(el("p","hop",o.transfert_aeroports))}
   const sc=el("div","score"),st=el("div");
   sc.append(el("span","dot "+k));st.append(el("strong","",(o.note_sur_10?o.note_sur_10.toLocaleString("fr-FR")+"/10 ":"")+label));
   const avis=[o.nombre_avis&&o.nombre_avis.toLocaleString("fr-FR")+" avis",o.source_note].filter(Boolean).join(" sur ");if(avis)st.append(el("p","soft",avis));
-  sc.append(st);c.append(sc);
+  sc.append(st);if(o.type!=="vol"||o.note_sur_10)c.append(sc);
   const p=el("div","pricebox"),pl=el("div"),b=trip.budget_par_personne;
   pl.append(el("p","price",o.prix_par_personne?euro(o.prix_par_personne):"À confirmer"),el("p","soft","par personne"+(o.prix_total?", "+euro(o.prix_total)+" au total":"")));p.append(pl);
   if(b&&o.prix_par_personne){const d=o.prix_par_personne-b;p.append(el("span","tag"+(d>0?" over":""),d>0?"+"+euro(d):"Dans le budget"))}
@@ -252,22 +392,28 @@ function card(o,i){
   if(o.pourquoi)c.append(el("p","",o.pourquoi));
   const d=el("details"),add=(t,v,m)=>{if(!v.length)return;const u=el("ul",m);v.forEach(x=>u.append(el("li","",x)));d.append(el("h4","",t),u)};
   d.append(el("summary","","Voir le détail"));
-  d.append(el("p","soft",o.type==="package"?"Tout compris en un seul achat":"Voyage composé, à réserver séparément"));
+  d.append(el("p","soft",{package:"Tout compris en un seul achat",vol:"Vols à réserver directement auprès de la compagnie",compose:"Voyage composé, à réserver séparément"}[o.type]));
   add("Compris",o.inclus,"good");add("Activités",o.activites,"good");add("À payer en plus",o.en_plus,"warn");add("À vérifier",o.a_verifier,"bad");add("Annulation",o.annulation?[o.annulation]:[],"info");
   c.append(d);
-  if(o.liens.length){const l=el("div","links");o.liens.forEach((x,n)=>{const a=el("a","btn"+(n?"":" main"),x.texte);a.href=x.url;a.target="_blank";a.rel="noopener noreferrer";l.append(a)});c.append(l)}
+  const btn=(x,k)=>{const a=el("a","btn"+k,x.texte);a.href=x.url;a.target="_blank";a.rel="noopener noreferrer";return a};
+  const A=actions(o),mine=A.length?A:o.liens,l=el("div","links");mine.forEach((x,n)=>l.append(btn(x,n?"":" main")));if(mine.length)c.append(l);
+  if(A.length&&o.liens.length){const q=el("details");q.append(el("summary","","Pages trouvées par Claude"),el("p","soft","Ces liens peuvent avoir expiré."));const z=el("div","links");z.style.marginTop="10px";o.liens.forEach(x=>z.append(btn(x,"")));q.append(z);c.append(q)}
   return c}
+function filtres(){const box=$("#filtres"),cur=$("[name=filtre]:checked")?.value||"tous",has=new Set(trip.offres.map(o=>o.type));
+  const L=[["tous","Toutes"],["vol","Vols"],["package","Tout compris"],["compose","Composées"],["favoris","Favoris"]].filter(([v])=>v==="tous"||v==="favoris"||(has.size>1&&has.has(v)));
+  const f=L.some(x=>x[0]===cur)?cur:"tous";if(box.dataset.k!==L.join()){box.dataset.k=L.join();box.replaceChildren(...L.map(([v,t])=>{const l=el("label"),i=el("input");i.type="radio";i.name="filtre";i.value=v;i.checked=v===f;i.onchange=render;l.append(i,el("span","",t));return l}))}
+  return f}
 function render(){
   const has=!!trip;$("#none").hidden=has;$("#some").hidden=!has;$("#title").textContent=has?trip.titre:"Les offres";
   $("#sub").textContent=has?[trip.voyageurs&&trip.voyageurs+" voyageur"+(trip.voyageurs>1?"s":""),trip.budget_par_personne&&"budget "+euro(trip.budget_par_personne)+" par personne",trip.recherche_le&&"prix relevés le "+day(trip.recherche_le)].filter(Boolean).join(", "):"";
   if(!has)return;
-  const f=$("[name=filtre]:checked").value,note=$("#tri").value==="note";
+  const f=filtres(),note=$("#tri").value==="note";
   const l=trip.offres.map((o,i)=>[o,i]).filter(([o,i])=>f==="tous"||(f==="favoris"?favs.has(i):o.type===f))
     .sort(([a],[b])=>note?(b.note_sur_10||0)-(a.note_sur_10||0):(a.prix_par_personne||1e9)-(b.prix_par_personne||1e9));
   $("#offers").replaceChildren(...l.map(x=>card(...x)));$("#nomatch").hidden=l.length>0}
 
 {const d=n=>{const x=new Date();x.setDate(x.getDate()+n);return x.toLocaleDateString("sv-SE")};form.aller.value=d(30);form.retour.value=d(37)}
-fill(store.get("envies"));
+fill(store.get("envies"));if(!form.depart.value&&!lieux.dep.on.length)pick("dep",{nom:"Paris",codes:["CDG","ORY","BVA"]});else auto("dep");auto("arr");
 {const t=store.get("voyage");if(t&&Array.isArray(t.offres)){trip=clean(t);favs=new Set(store.get("favoris")||[])}}
 render();go(trip?3:1);
 </script>
