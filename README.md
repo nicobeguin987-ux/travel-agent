@@ -4,7 +4,7 @@ Une petite app web pour trouver et comparer des vacances : un questionnaire, une
 
 ## Mettre en ligne avec GitHub Pages
 
-1. Crée un dépôt et ajoute `index.html` et `README.md` à la racine.
+1. Crée un dépôt et ajoute tous les fichiers à la racine.
 2. Ouvre **Settings**, puis **Pages**.
 3. Dans **Branch**, choisis `main` et `/ (root)`, puis **Save**.
 4. L'adresse de l'app s'affiche au bout de quelques minutes.

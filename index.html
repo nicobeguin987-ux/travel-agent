@@ -2,131 +2,147 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#F4F7F5">
+<meta name="apple-mobile-web-app-title" content="Voyage">
 <title>Agent voyage</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Nunito+Sans:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&display=swap">
 <style>
-:root{color-scheme:light;--navy:#12324A;--sand:#FBF3E4;--shell:#F3E3C6;--sea:#0B6F7A;--coral:#F47C5D;--sun:#F7C948;--aqua:#CDE9E6;--line:#DCCBA8;--soft:#4A6172}
-*{box-sizing:border-box}
+:root{color-scheme:light;--bg:#F4F7F5;--ink:#17251E;--soft:#5A6B62;--line:#DFE7E2;--green:#177A4B;--mint:#E0F4E9;--tab:calc(62px + env(safe-area-inset-bottom))}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
-body{margin:0;background:var(--sand);color:var(--navy);font:400 17px/1.5 "Nunito Sans",system-ui,sans-serif}
-h1,h2,h3{font-family:Fredoka,"Nunito Sans",sans-serif;font-weight:600;line-height:1.15;margin:0;text-wrap:balance}
-h1{font-size:clamp(30px,7vw,44px)}h2{font-size:28px}h3{font-size:22px}
-p{margin:0}
-a{color:var(--sea);font-weight:700}
-.wrap{max-width:960px;margin:0 auto;padding:0 16px}
-header{background:var(--sea);color:#fff;padding:28px 0 0}
-header p{margin:6px 0 20px;max-width:52ch}
-nav{display:flex;gap:4px}
-nav button{flex:1;max-width:220px;background:transparent;color:#fff;border:0;border-radius:12px 12px 0 0;padding:12px 6px;font:700 16px "Nunito Sans",system-ui,sans-serif;cursor:pointer}
-nav button[aria-selected=true]{background:var(--sand);color:var(--navy)}
-main.wrap{padding:28px 16px 64px}
-section>h2{margin-bottom:6px}
-.lead{color:var(--soft);margin-bottom:20px;max-width:62ch}
-form{display:grid;gap:18px}
-.grid{display:grid;gap:18px 16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
-label.f{display:grid;gap:6px;font-weight:700;align-content:start;min-width:0}
-input,select,textarea{font:400 17px "Nunito Sans",system-ui,sans-serif;color:var(--navy);background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;width:100%;min-width:0;min-height:48px}
-textarea{min-height:110px;resize:vertical}
-fieldset{border:0;padding:0;margin:0;min-width:0}legend{font-weight:700;padding:0;margin-bottom:8px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips label{position:relative;cursor:pointer}
-.chips input{position:absolute;inset:0;opacity:0;min-height:0;width:100%;height:100%;margin:0;cursor:pointer}
-.chips span{display:block;padding:10px 15px;border:1.5px solid var(--line);border-radius:99px;background:#fff}
-.chips input:checked+span{background:var(--navy);border-color:var(--navy);color:#fff}
-:focus-visible,.chips input:focus-visible+span{outline:3px solid var(--coral);outline-offset:2px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:11px 20px;border-radius:12px;border:1.5px solid var(--navy);background:transparent;color:var(--navy);font:700 17px "Nunito Sans",system-ui,sans-serif;text-decoration:none;cursor:pointer}
-.btn.main{background:var(--sun);border-color:var(--sun)}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.step{background:#fff;border-radius:16px;padding:20px;margin-bottom:16px;display:grid;gap:12px}
-details summary{cursor:pointer;font-weight:700;padding:6px 0}
-pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--sand);padding:14px;border-radius:10px;font-size:14px;margin:8px 0 0}
-.msg{font-weight:700;min-height:1.5em}.msg.err{color:#A5321A}
-.tools{display:grid;gap:14px;margin-bottom:18px}
-.offers{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));align-items:start}
-.offer{background:#fff;border-radius:16px;padding:20px;display:grid;gap:12px;min-width:0;overflow-wrap:anywhere}
-.offer.fav{box-shadow:inset 0 0 0 3px var(--sun)}
-.top{display:flex;justify-content:space-between;gap:12px;align-items:start}
-.kind{color:var(--soft);font-size:15px}
-.star{flex:none;width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);background:#fff;color:var(--navy);font-size:23px;line-height:1;cursor:pointer}
-.star[aria-pressed=true]{background:var(--sun);border-color:var(--sun)}
-.price{font:600 34px/1 Fredoka,sans-serif;font-variant-numeric:tabular-nums}
-.price small{font:400 16px "Nunito Sans",sans-serif}
-.tag{display:inline-block;border-radius:99px;padding:3px 11px;font-size:15px;font-weight:700;background:var(--aqua)}
-.tag.over{background:#FBD5CA}
-.offer dl{margin:0;display:grid;gap:8px}.offer dt{font-weight:700;font-size:15px}.offer dd{margin:0}
-.empty{background:var(--shell);border-radius:16px;padding:28px 20px;display:grid;gap:14px;justify-items:start}
-.note{color:var(--soft);font-size:15px;margin-top:18px;max-width:70ch}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.45 Nunito,ui-rounded,system-ui,sans-serif}
+h1,h2,h3,h4,p,ul{margin:0}h1,h2,h3,h4{font-weight:800;line-height:1.2;text-wrap:balance}
+h2{font-size:30px;letter-spacing:-.02em}h3{font-size:20px}h4{font-size:16px;margin-top:16px}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+.soft{color:var(--soft);font-size:15px}
+header{padding:calc(14px + env(safe-area-inset-top)) 20px 6px;max-width:640px;margin:auto;display:flex;align-items:center;gap:10px}
+.logo{width:40px;height:40px;border-radius:11px;flex:none}
+h1{font-size:21px;letter-spacing:-.01em;color:var(--green)}
+main{max-width:640px;margin:auto;padding:16px 16px calc(var(--tab) + 28px)}
+.lead{color:var(--soft);margin:6px 0 18px}
+.card{background:#fff;border-radius:20px;padding:18px;margin:0 0 14px;border:0;min-width:0}
+.card>h3,.card legend{font-size:18px;font-weight:800;margin-bottom:12px}
+fieldset.card legend{float:left;width:100%;padding:0}fieldset.card legend+*{clear:both}
+.field{display:block;font-size:15px;font-weight:700;color:var(--soft);min-width:0}
+.field+.field{margin-top:12px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.two .field+.field{margin:0}
+.field input,.field textarea,.field select{display:block;width:100%;min-width:0;margin-top:5px;min-height:50px;padding:12px 14px;border:0;border-radius:13px;background:var(--bg);color:var(--ink);font-size:17px;font-weight:700;-webkit-appearance:none;appearance:none}
+input::-webkit-date-and-time-value{text-align:left}
+::placeholder{color:#69786F;opacity:1;font-weight:500}
+.field textarea{min-height:92px;resize:vertical;font-weight:500}
+.line{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:700;padding:8px 0}
+.line+.line{border-top:1px solid var(--line)}
+.stepper{display:flex;align-items:center}
+.stepper button{width:44px;height:44px;border-radius:50%;border:0;background:var(--mint);color:var(--green);font-size:24px;font-weight:800;line-height:1}
+.stepper input{width:48px;height:44px;border:0;background:none;text-align:center;font-size:19px;font-weight:800;padding:0;-moz-appearance:textfield;appearance:textfield}
+.stepper input::-webkit-inner-spin-button{-webkit-appearance:none}
+.budget{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:18px;font-weight:800}
+.budget output{font-size:27px;color:var(--green);white-space:nowrap}
+input[type=range]{width:100%;height:44px;margin:4px 0 0;accent-color:var(--green)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips label{position:relative}
+.chips input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.chips span{display:block;padding:10px 15px;border-radius:99px;background:var(--bg);font-weight:700;font-size:16px}
+.chips input:checked+span{background:var(--green);color:#fff}
+.filters span{background:#fff}
+:focus-visible,.chips input:focus-visible+span{outline:3px solid #FFC53D;outline-offset:2px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:50px;width:100%;padding:12px 16px;border:0;border-radius:15px;background:var(--mint);color:#12623C;font-weight:800;font-size:17px;text-align:center;text-decoration:none}
+.btn.main{background:var(--green);color:#fff}.btn+.btn{margin-top:10px}
+.btn.quiet{background:none;color:#A5321A}
+#bar{position:sticky;bottom:calc(var(--tab) + 10px);z-index:2}#bar .btn{min-height:56px;font-size:18px;box-shadow:0 0 0 6px var(--bg)}
+nav{position:fixed;z-index:3;inset:auto 0 0;height:var(--tab);padding-bottom:env(safe-area-inset-bottom);background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center}
+nav button{flex:1;max-width:200px;border:0;background:none;color:var(--soft);font-size:13px;font-weight:700;display:grid;justify-items:center;align-content:center;gap:2px}
+nav svg{width:26px;height:26px}nav [aria-selected=true]{color:var(--green)}
+.msg{font-weight:700;margin-top:10px;color:var(--green)}.msg:empty{display:none}.msg.err{color:#A5321A}
+summary{cursor:pointer;font-weight:800;color:var(--green);min-height:44px;display:flex;align-items:center;list-style:none}
+summary::-webkit-details-marker{display:none}summary::after{content:"";width:8px;height:8px;margin-left:10px;border:solid;border-width:0 2.5px 2.5px 0;transform:translateY(-2px) rotate(45deg)}
+[open]>summary::after{transform:translateY(2px) rotate(225deg)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);padding:14px;border-radius:13px;font-size:14px;margin:0}
+.offer{background:#fff;border-radius:20px;padding:18px;margin-bottom:14px;display:grid;gap:14px;overflow-wrap:anywhere}.offer>*{min-width:0}
+.top{display:flex;justify-content:space-between;gap:10px}.name{min-width:0}
+.star{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:var(--bg);font-size:22px;line-height:1}.star[aria-pressed=true]{background:#FFC53D}
+.score{display:flex;gap:12px;align-items:center;line-height:1.3}.dot{width:30px;height:30px;border-radius:50%;flex:none}
+.dot.a{background:#1B8A55}.dot.b{background:#7CC95A}.dot.c{background:#F59A2C}.dot.d{background:#DE4B3A}.dot.none{background:#C3CEC8}
+.pricebox{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;background:var(--bg);border-radius:15px;padding:12px 14px}
+.price{font-size:29px;font-weight:800;line-height:1.1;letter-spacing:-.02em}
+.tag{background:var(--mint);color:#12623C;font-weight:800;font-size:14px;padding:5px 11px;border-radius:99px;white-space:nowrap}.tag.over{background:#FBE0DA;color:#8E2A15}
+.offer ul{list-style:none;padding:0}.offer li{position:relative;padding:7px 0 7px 22px}.offer li+li{border-top:1px solid var(--line)}
+.offer li::before{content:"";position:absolute;left:0;top:14px;width:10px;height:10px;border-radius:50%;background:#1B8A55}
+.warn li::before{background:#F59A2C}.bad li::before{background:#DE4B3A}.info li::before{background:#C3CEC8}
+.empty{text-align:center;padding:34px 22px}.empty .logo{width:84px;height:84px;border-radius:22px;margin-bottom:16px}.empty p{margin:8px 0 20px}
+.tools{margin-bottom:16px}.tools select{padding-right:40px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23177A4B' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center/18px}.tools .btn{width:auto}
 </style>
 </head>
 <body>
-<header><div class="wrap">
-<h1>Agent voyage</h1>
-<p>Quelques questions, une recherche dans ton Claude, et les offres côte à côte.</p>
-<nav role="tablist" aria-label="Étapes">
-<button role="tab" id="t1" aria-controls="p1">1. Envies</button>
-<button role="tab" id="t2" aria-controls="p2">2. Claude</button>
-<button role="tab" id="t3" aria-controls="p3">3. Offres</button>
-</nav></div></header>
-<main class="wrap">
-
+<header><svg class="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" fill="#1B8A55"/><path d="M256 452C214 392 112 312 112 208a144 144 0 0 1 288 0c0 104-102 184-144 244Z" fill="#fff"/><clipPath id="c"><circle cx="256" cy="208" r="98"/></clipPath><g clip-path="url(#c)"><path fill="#D8F3E4" d="M150 100h212v220H150z"/><circle cx="256" cy="204" r="50" fill="#FFC53D"/><path d="M150 226q27-22 53 0t53 0 53 0 53 0v94H150Z" fill="#1B8A55"/></g></svg><h1>Agent voyage</h1></header>
+<main>
 <section id="p1" role="tabpanel" aria-labelledby="t1">
-<h2>Ton voyage</h2><p class="lead">Seuls le départ, les dates et le budget sont obligatoires.</p>
+<h2>On part où ?</h2><p class="lead">Dis-moi tes envies, Claude cherche les offres.</p>
 <form id="form">
-<div class="grid">
-<label class="f">Départ de<input name="depart" value="Paris" required></label>
-<label class="f">Destination<input name="destination" placeholder="Laisse vide pour des idées"></label>
-<label class="f">Aller<input type="date" name="aller" required></label>
-<label class="f">Retour<input type="date" name="retour" required></label>
-<label class="f">Voyageurs<input type="number" name="voyageurs" min="1" max="20" value="2" required></label>
-<label class="f">Chambres<input type="number" name="chambres" min="1" max="10" value="1" required></label>
-<label class="f">Budget max par personne (€)<input type="number" name="budget" min="50" step="50" value="1500" required></label>
-<label class="f">Note minimale<select name="note"><option value="8">8/10</option><option value="8.5" selected>8,5/10</option><option value="9">9/10</option></select></label>
-</div>
-<fieldset><legend>Ambiance</legend><div class="chips" data-chips="ambiance" data-list="Plage et soleil|Repos|Nature|Ville et culture|Montagne|Fête"></div></fieldset>
-<fieldset><legend>Activités</legend><div class="chips" data-chips="activites" data-list="Plongée|Snorkeling|Visite d’îles|Excursions guidées|Spa|Sports|Randonnée|Gastronomie"></div></fieldset>
-<fieldset><legend>Formule</legend><div class="chips">
+<div class="card"><h3>Le trajet</h3>
+<label class="field">Départ de<input name="depart" value="Paris" required></label>
+<label class="field">Destination<input name="destination" placeholder="Vide = donne-moi des idées"></label></div>
+<div class="card"><h3>Les dates <span class="soft" id="nuits"></span></h3><div class="two">
+<label class="field">Aller<input type="date" name="aller" required></label>
+<label class="field">Retour<input type="date" name="retour" required></label></div></div>
+<div class="card"><div class="line"><label for="voyageurs">Voyageurs</label><div class="stepper"><button type="button" data-for="voyageurs" data-step="-1" aria-label="Moins, voyageurs">−</button><input id="voyageurs" type="number" name="voyageurs" min="1" max="20" value="2" required inputmode="numeric"><button type="button" data-for="voyageurs" data-step="1" aria-label="Plus, voyageurs">+</button></div></div><div class="line"><label for="chambres">Chambres</label><div class="stepper"><button type="button" data-for="chambres" data-step="-1" aria-label="Moins, chambres">−</button><input id="chambres" type="number" name="chambres" min="1" max="10" value="1" required inputmode="numeric"><button type="button" data-for="chambres" data-step="1" aria-label="Plus, chambres">+</button></div></div></div>
+<div class="card"><div class="budget"><label for="budget">Budget max</label><output id="budgetout" for="budget"></output></div>
+<input type="range" id="budget" name="budget" min="200" max="5000" step="50" value="1500"><p class="soft">Par personne, transport compris</p></div>
+<fieldset class="card"><legend>L’ambiance</legend><div class="chips" data-chips="ambiance" data-list="Plage et soleil|Repos|Nature|Ville et culture|Montagne|Fête"></div></fieldset>
+<fieldset class="card"><legend>Les activités</legend><div class="chips" data-chips="activites" data-list="Plongée|Snorkeling|Visite d’îles|Excursions guidées|Spa|Sports|Randonnée|Gastronomie"></div></fieldset>
+<fieldset class="card"><legend>La formule</legend><div class="chips">
 <label><input type="radio" name="formule" value="comparer" checked><span>Comparer les deux</span></label>
-<label><input type="radio" name="formule" value="package"><span>Tout compris en un achat</span></label>
+<label><input type="radio" name="formule" value="package"><span>Tout compris</span></label>
 <label><input type="radio" name="formule" value="compose"><span>Composé moi-même</span></label></div></fieldset>
-<label class="f">Autre chose à savoir ?<textarea name="souhaits" placeholder="Vol direct, lits séparés, animation en français…"></textarea></label>
-<div><button class="btn main">Préparer la recherche</button></div>
+<fieldset class="card"><legend>Note minimale des clients</legend><div class="chips">
+<label><input type="radio" name="note" value="8"><span>8/10</span></label>
+<label><input type="radio" name="note" value="8.5" checked><span>8,5/10</span></label>
+<label><input type="radio" name="note" value="9"><span>9/10</span></label></div></fieldset>
+<div class="card"><label class="field">Autre chose à savoir ?<textarea name="souhaits" placeholder="Vol direct, lits séparés, animation en français…"></textarea></label></div>
+<div id="bar"><button class="btn main">Préparer la recherche</button></div>
 </form></section>
 
 <section id="p2" role="tabpanel" aria-labelledby="t2" hidden>
-<h2>La recherche avec Claude</h2><p class="lead">Elle se fait dans ton compte Claude, sans clé ni réglage.</p>
-<div class="step"><h3>Lance la recherche</h3>
-<p>Claude s’ouvre avec la demande déjà écrite. Vérifie que la recherche web est active, puis envoie.</p>
-<div class="row"><a class="btn main" id="open" target="_blank" rel="noopener">Ouvrir dans Claude</a><button class="btn" id="copy">Copier la demande</button></div>
+<h2>Claude cherche</h2><p class="lead">La recherche se fait dans ton compte Claude.</p>
+<div class="card"><h3>1. Lance la recherche</h3>
+<p style="margin-bottom:14px">Ta demande est déjà écrite. Vérifie que la recherche web est active, puis envoie.</p>
+<a class="btn main" id="open" target="_blank" rel="noopener">Ouvrir dans Claude</a><button class="btn" id="copy">Copier la demande</button>
 <p class="msg" id="copymsg" role="status"></p>
 <details><summary>Voir la demande</summary><pre id="prompt"></pre></details></div>
-<div class="step"><h3>Rapporte les offres</h3>
-<p>Copie le bloc de code à la fin de la réponse, ou toute la réponse, et colle ici.</p>
-<label class="f">Réponse de Claude<textarea id="paste" spellcheck="false"></textarea></label>
-<div class="row"><button class="btn main" id="load">Afficher les offres</button><button class="btn" data-import>Importer un fichier</button></div>
+<div class="card"><h3>2. Rapporte les offres</h3>
+<label class="field">Colle ici la réponse de Claude<textarea id="paste" spellcheck="false"></textarea></label>
+<button class="btn main" id="load" style="margin-top:14px">Afficher les offres</button><button class="btn" data-import>Importer un fichier</button>
 <p class="msg" id="loadmsg" role="status"></p></div></section>
 
 <section id="p3" role="tabpanel" aria-labelledby="t3" hidden>
 <h2 id="title">Les offres</h2><p class="lead" id="sub"></p>
-<div id="none" class="empty"><h3>Aucune offre pour l’instant</h3><p>Lance une recherche avec Claude, ou importe un voyage enregistré.</p>
-<div class="row"><button class="btn main" data-go="1">Commencer</button><button class="btn" data-import>Importer un fichier</button></div></div>
+<div id="none" class="card empty"><svg class="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" fill="#1B8A55"/><path d="M256 452C214 392 112 312 112 208a144 144 0 0 1 288 0c0 104-102 184-144 244Z" fill="#fff"/><clipPath id="c2"><circle cx="256" cy="208" r="98"/></clipPath><g clip-path="url(#c2)"><path fill="#D8F3E4" d="M150 100h212v220H150z"/><circle cx="256" cy="204" r="50" fill="#FFC53D"/><path d="M150 226q27-22 53 0t53 0 53 0 53 0v94H150Z" fill="#1B8A55"/></g></svg><h3>Aucune offre pour l’instant</h3><p>Lance une recherche, ou importe un voyage enregistré.</p>
+<button class="btn main" data-go="1">Commencer</button><button class="btn" data-import>Importer un fichier</button></div>
 <div id="some" hidden>
-<div class="tools">
-<div class="chips" role="group" aria-label="Filtrer">
+<div class="tools"><div class="chips filters" role="group" aria-label="Filtrer">
 <label><input type="radio" name="filtre" value="tous" checked><span>Toutes</span></label>
 <label><input type="radio" name="filtre" value="package"><span>Tout compris</span></label>
 <label><input type="radio" name="filtre" value="compose"><span>Composées</span></label>
 <label><input type="radio" name="filtre" value="favoris"><span>Favoris</span></label></div>
-<div class="row"><label class="f" style="flex:0 1 220px">Trier par<select id="tri"><option value="prix">Prix</option><option value="note">Note des clients</option></select></label></div></div>
-<div class="offers" id="offers"></div><p id="nomatch" hidden>Aucune offre dans ce filtre.</p>
-<p class="note">Les prix changent vite. Vérifie le total, les bagages et l’annulation sur le site avant de payer.</p>
-<div class="row" style="margin-top:18px"><button class="btn" id="export">Enregistrer le voyage</button><button class="btn" data-import>Importer un fichier</button><button class="btn" id="clear">Effacer les offres</button></div>
-<p class="msg" id="offermsg" role="status"></p>
+<label class="field" style="margin-top:14px">Trier par<select id="tri"><option value="prix">Prix, du moins cher au plus cher</option><option value="note">Note des clients</option></select></label></div>
+<div id="offers"></div><p id="nomatch" class="card" hidden>Aucune offre dans ce filtre.</p>
+<p class="soft" style="margin:4px 4px 18px">La pastille reprend la note des clients. Les prix changent vite : vérifie le total, les bagages et l’annulation avant de payer.</p>
+<button class="btn" id="export">Enregistrer le voyage</button><button class="btn" data-import>Importer un fichier</button><button class="btn quiet" id="clear">Effacer les offres</button>
 </div></section>
 <input type="file" id="file" accept=".json,application/json" hidden>
 </main>
+<nav role="tablist" aria-label="Étapes">
+<button role="tab" id="t1" aria-controls="p1"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4.5 4.5"/></svg>Envies</button>
+<button role="tab" id="t2" aria-controls="p2"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H10l-5 4v-4H4Z"/><path d="M8 9.5h8M8 12.5h5"/></svg>Claude</button>
+<button role="tab" id="t3" aria-controls="p3"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="2.5"/><path d="M8.5 8V5.5A1.5 1.5 0 0 1 10 4h4a1.5 1.5 0 0 1 1.5 1.5V8M8 8v12M16 8v12"/></svg>Offres</button>
+</nav>
 <script>
 "use strict";
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -141,17 +157,21 @@ for(const box of $$("[data-chips]"))for(const v of box.dataset.list.split("|")){
   const l=el("label"),i=el("input");i.type="checkbox";i.name=box.dataset.chips;i.value=v;l.append(i,el("span","",v));box.append(l)}
 
 function go(n){for(const i of[1,2,3]){$("#p"+i).hidden=i!==n;$("#t"+i).setAttribute("aria-selected",i===n);$("#t"+i).tabIndex=i===n?0:-1}
-  if(n===2)makePrompt();scrollTo(0,0)}
+  if(n===2)makePrompt();$("#bar").hidden=n!==1;scrollTo(0,0)}
+function sync(){
+  $("#budgetout").textContent=euro(+form.budget.value);
+  const n=Math.round((new Date(form.retour.value)-new Date(form.aller.value))/864e5);$("#nuits").textContent=n>0?n+" nuit"+(n>1?"s":""):""}
+$$("[data-step]").forEach(b=>b.onclick=()=>{const i=form[b.dataset.for];b.dataset.step>0?i.stepUp():i.stepDown();form.oninput()});
 $$("nav button").forEach((b,i)=>{b.onclick=()=>{if(i===1&&!check())return;go(i+1)};
   b.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){const n=$$("nav button")[(i+d+3)%3];n.focus()}}});
 $$("[data-go]").forEach(b=>b.onclick=()=>go(+b.dataset.go));
 
 const read=()=>{const f=new FormData(form),o=Object.fromEntries(f);o.ambiance=f.getAll("ambiance");o.activites=f.getAll("activites");return o};
 function fill(o){for(const[k,v]of Object.entries(o||{}))for(const e of form.querySelectorAll(`[name="${CSS.escape(k)}"]`)){
-  if(e.type==="checkbox")e.checked=[].concat(v).includes(e.value);else if(e.type==="radio")e.checked=e.value===v;else e.value=v??""}}
+  if(e.type==="checkbox")e.checked=[].concat(v).includes(e.value);else if(e.type==="radio")e.checked=e.value===v;else e.value=v??""}sync()}
 function check(){const r=form.retour;r.setCustomValidity(form.aller.value&&r.value&&r.value<=form.aller.value?"Le retour doit être après l’aller.":"");
   if(form.checkValidity())return true;go(1);form.reportValidity();return false}
-form.oninput=()=>{form.retour.setCustomValidity("");store.set("envies",read())};
+form.oninput=()=>{sync();form.retour.setCustomValidity("");store.set("envies",read())};
 form.onsubmit=e=>{e.preventDefault();if(check())go(2)};
 
 function makePrompt(){
@@ -213,23 +233,29 @@ $("#clear").onclick=e=>{const b=e.currentTarget;if(Date.now()-armed>5000){armed=
   armed=0;trip=null;favs.clear();save();b.textContent="Effacer les offres";render()};
 $$("[name=filtre]").forEach(r=>r.onchange=render);$("#tri").onchange=render;
 
+const level=n=>!n?["none","Sans note"]:n>=9?["a","Excellent"]:n>=8?["b","Très bien"]:n>=7?["c","Correct"]:["d","Moyen"];
 function card(o,i){
-  const c=el("article","offer"+(favs.has(i)?" fav":"")),top=el("div","top"),h=el("div"),s=el("button","star",favs.has(i)?"★":"☆");
-  h.append(el("h3","",o.nom),el("p","kind",[o.type==="package"?"Tout compris en un achat":"Voyage composé",o.destination,o.dates].filter(Boolean).join(" · ")));
+  const c=el("article","offer"),top=el("div","top"),h=el("div","name"),s=el("button","star",favs.has(i)?"★":"☆"),[k,label]=level(o.note_sur_10);
+  c.dataset.i=i;
+  h.append(el("h3","",o.nom),el("p","soft",[o.destination,o.dates].filter(Boolean).join(", ")));
   s.setAttribute("aria-pressed",favs.has(i));s.setAttribute("aria-label","Favori : "+o.nom);
   s.onclick=()=>{favs.has(i)?favs.delete(i):favs.add(i);save();render();$(`[data-i="${i}"] .star`)?.focus()};
-  c.dataset.i=i;top.append(h,s);c.append(top);
-  const p=el("p","price",o.prix_par_personne?euro(o.prix_par_personne):"Prix à confirmer");
-  if(o.prix_par_personne)p.append(el("small",""," par personne"+(o.prix_total?", "+euro(o.prix_total)+" au total":"")));c.append(p);
-  const r=el("div","row"),b=trip.budget_par_personne;
-  if(b&&o.prix_par_personne){const d=o.prix_par_personne-b;r.append(el("span","tag"+(d>0?" over":""),d>0?euro(d)+" au-dessus du budget":"Dans le budget"))}
-  if(o.note_sur_10)r.append(el("span","",o.note_sur_10.toLocaleString("fr-FR")+"/10"+(o.nombre_avis?" ("+o.nombre_avis.toLocaleString("fr-FR")+" avis"+(o.source_note?", "+o.source_note:"")+")":o.source_note?" ("+o.source_note+")":"")));
-  if(r.childNodes.length)c.append(r);
+  top.append(h,s);c.append(top);
+  const sc=el("div","score"),st=el("div");
+  sc.append(el("span","dot "+k));st.append(el("strong","",(o.note_sur_10?o.note_sur_10.toLocaleString("fr-FR")+"/10 ":"")+label));
+  const avis=[o.nombre_avis&&o.nombre_avis.toLocaleString("fr-FR")+" avis",o.source_note].filter(Boolean).join(" sur ");if(avis)st.append(el("p","soft",avis));
+  sc.append(st);c.append(sc);
+  const p=el("div","pricebox"),pl=el("div"),b=trip.budget_par_personne;
+  pl.append(el("p","price",o.prix_par_personne?euro(o.prix_par_personne):"À confirmer"),el("p","soft","par personne"+(o.prix_total?", "+euro(o.prix_total)+" au total":"")));p.append(pl);
+  if(b&&o.prix_par_personne){const d=o.prix_par_personne-b;p.append(el("span","tag"+(d>0?" over":""),d>0?"+"+euro(d):"Dans le budget"))}
+  c.append(p);
   if(o.pourquoi)c.append(el("p","",o.pourquoi));
-  const dl=el("dl"),add=(k,v)=>{if(v){const g=el("div");g.append(el("dt","",k),el("dd","",v));dl.append(g)}};
-  add("Compris",o.inclus.join(" · "));add("À payer en plus",o.en_plus.join(" · "));add("Activités",o.activites.join(" · "));add("Annulation",o.annulation);add("À vérifier",o.a_verifier.join(" · "));
-  c.append(dl);
-  if(o.liens.length){const l=el("div","row");o.liens.forEach((x,n)=>{const a=el("a","btn"+(n?"":" main"),x.texte);a.href=x.url;a.target="_blank";a.rel="noopener noreferrer";l.append(a)});c.append(l)}
+  const d=el("details"),add=(t,v,m)=>{if(!v.length)return;const u=el("ul",m);v.forEach(x=>u.append(el("li","",x)));d.append(el("h4","",t),u)};
+  d.append(el("summary","","Voir le détail"));
+  d.append(el("p","soft",o.type==="package"?"Tout compris en un seul achat":"Voyage composé, à réserver séparément"));
+  add("Compris",o.inclus,"good");add("Activités",o.activites,"good");add("À payer en plus",o.en_plus,"warn");add("À vérifier",o.a_verifier,"bad");add("Annulation",o.annulation?[o.annulation]:[],"info");
+  c.append(d);
+  if(o.liens.length){const l=el("div","links");o.liens.forEach((x,n)=>{const a=el("a","btn"+(n?"":" main"),x.texte);a.href=x.url;a.target="_blank";a.rel="noopener noreferrer";l.append(a)});c.append(l)}
   return c}
 function render(){
   const has=!!trip;$("#none").hidden=has;$("#some").hidden=!has;$("#title").textContent=has?trip.titre:"Les offres";
@@ -240,6 +266,7 @@ function render(){
     .sort(([a],[b])=>note?(b.note_sur_10||0)-(a.note_sur_10||0):(a.prix_par_personne||1e9)-(b.prix_par_personne||1e9));
   $("#offers").replaceChildren(...l.map(x=>card(...x)));$("#nomatch").hidden=l.length>0}
 
+{const d=n=>{const x=new Date();x.setDate(x.getDate()+n);return x.toLocaleDateString("sv-SE")};form.aller.value=d(30);form.retour.value=d(37)}
 fill(store.get("envies"));
 {const t=store.get("voyage");if(t&&Array.isArray(t.offres)){trip=clean(t);favs=new Set(store.get("favoris")||[])}}
 render();go(trip?3:1);
